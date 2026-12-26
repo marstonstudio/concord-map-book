@@ -5,6 +5,11 @@
     "geographicCoverage": "Concord, Massachusetts",
     "institutionalShortName": "Independent Concord instance",
     "institutionalCredit": "An independent project by Jonathan Marston, built with [Atlascope](https://www.atlascope.org) from the [Leventhal Map & Education Center](https://www.leventhalmap.org) at the Boston Public Library. Sanborn maps: Library of Congress, Geography and Map Division, Sanborn Maps Collection. Basemap, aerial imagery and historic inventory: Bureau of Geographic Information (MassGIS), Commonwealth of Massachusetts, Executive Office of Technology and Security Services. Georeferenced with [Allmaps](https://allmaps.org).",
+    "imageCredit": [
+        "concordmapbook.org",
+        "Modern map and imagery: MassGIS",
+        "Built with Atlascope, Leventhal Map & Education Center"
+    ],
     "defaultStartLocation": {
         "name": "Concord",
         "center": [
