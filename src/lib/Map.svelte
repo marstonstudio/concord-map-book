@@ -60,7 +60,7 @@
   };
   warpedLayers.base.setVisible(false);
 
-  let opacitySliderValue = $state(instanceVariables.map.defaultOpacity ?? 50);
+  let opacitySliderValue = $state(50);
   let dragXY = $state([0, 0]);
   const dragAdjuster = 14;
 
