@@ -147,6 +147,10 @@ The three URLs in `instance.json` point at data you host (S3 or similar):
   url}`), and a footprint geometry (or `geometry: null` plus
   `properties.globalExtent: true` for reference basemaps like the fallback
   base layer).
+  Optional, for the glass and swipe views: `properties.backgroundColor` (CSS
+  color) and `properties.backgroundOpacity` (0–1) fill the area the layer
+  doesn't cover (absent = opaque black), and `properties.outlineColor` draws a
+  line along the footprint (absent = no line).
 - **`coverageDescriptiveList`** — JSON array for the splash search combobox.
 - **`footprintsDissolved`** — GeoJSON `GeometryCollection` whose first
   geometry is the dissolved coverage polygon. Its bounding box is the
