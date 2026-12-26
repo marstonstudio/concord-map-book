@@ -4,6 +4,8 @@ import XYZ from "ol/source/XYZ";
 import TileGrid from "ol/tilegrid/TileGrid";
 import { toSize } from "ol/size";
 
+import instanceVariables from "../../config/instance.json";
+
 // Flattens the map's layer canvases into a single PNG. Three consumers:
 // exportMapImage downloads the file (Shift+Alt+E in Map.svelte, or Shift+Alt+2
 // for a 2x render with deeper tiles, both without the credit; the Save image
@@ -23,7 +25,10 @@ const RENDER_TIMEOUT_MS = 20000;
 // How long a download's blob URL outlives the click before it's revoked.
 const BLOB_URL_LIFETIME_MS = 60000;
 
-const CREDIT_LINES = ["Leventhal Map & Education Center", "atlascope.org"];
+const CREDIT_LINES = instanceVariables.imageCredit ?? [
+  "Leventhal Map & Education Center",
+  "atlascope.org",
+];
 
 // Composites every canvas inside #map-div onto one canvas as they stand right
 // now, preserving each layer's opacity and transform. The output is the map's
@@ -257,7 +262,7 @@ export async function exportMapImage(map, { scale = 1, credit = false } = {}) {
     scale === 1
       ? await composeWithTimeout(map)
       : await composeScaledMapCanvas(map, scale);
-  if (credit) drawCredit(canvas, scale);
+  if (credit && CREDIT_LINES.length > 0) drawCredit(canvas, scale);
 
   // A blob URL rather than a data URL: iOS Safari offers to view or download
   // a large data URL and then silently does neither.
