@@ -53,7 +53,7 @@
       action: function () {
         applyMapState({
           center: instanceVariables.defaultStartLocation.center,
-          zoom: 18,
+          zoom: instanceVariables.map.startButtonZoom ?? 18,
         });
       },
     },
