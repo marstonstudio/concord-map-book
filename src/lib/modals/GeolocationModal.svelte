@@ -6,6 +6,7 @@
   import { appState } from "../state.svelte.js";
   import { applyMapState } from "../map/mapActions.js";
   import LoadingSpinner from "../ui/LoadingSpinner.svelte";
+  import instanceVariables from "../../config/instance.json";
 
   let nav;
   let status = $state("loading");
@@ -23,7 +24,7 @@
     statusText = "Location found";
     applyMapState({
       center: [pos.coords.longitude, pos.coords.latitude],
-      zoom: 17,
+      zoom: instanceVariables.map.geolocationZoom ?? 17,
       dropPin: true
     });
     dismissAfterDelay();

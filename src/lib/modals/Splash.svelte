@@ -111,7 +111,7 @@
             onSelect={(item) => {
               applyMapState({
                 center: item.center,
-                zoom: 17,
+                zoom: instanceVariables.map.placeZoom ?? 17,
               });
               appState.modals.splash = false;
             }}
