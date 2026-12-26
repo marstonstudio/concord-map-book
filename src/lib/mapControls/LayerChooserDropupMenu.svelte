@@ -1,7 +1,7 @@
 <script>
   import { mapState, allLayers, appState } from "../state.svelte.js";
   import { applyMapState } from "../map/mapActions.js";
-  import { isCustomLayer } from "../map/layerSwitching.js";
+  import { isCustomLayer, isLayerListed } from "../map/layerSwitching.js";
 
   const { layerName } = $props();
 
@@ -30,14 +30,14 @@
   let choices = $derived.by(() => {
     let c = [];
     
-    // push the layers which are more than 20% visible to the layerChoices array,
+    // push the layers listed for this view (see isLayerListed) to the layerChoices array,
     // mapping the appropriate variables for menu generation
 
     allLayers.layers
       .toSorted((a, b) => a.properties.year - b.properties.year)
       .forEach((d) => {
-        const pct = allLayers.visibility[d.properties.identifier];
-        if (pct > 0.2) {
+        const pct = allLayers.visibility[d.properties.identifier] ?? 0;
+        if (isLayerListed(d)) {
           c.push({
             id: d.properties.identifier,
             title: d.properties.fallbackTitle

@@ -22,6 +22,7 @@ Every instance-specific value lives here.
 | `features.tours` | Enables guided tours (Supabase-backed). Absent = off. |
 | `contactEmail` | "Get in touch" mailto in the tour list; block hidden when unset |
 | `map.minZoom` | Minimum map zoom |
+| `map.minLayerCoverageToList` | Fraction of the view a layer must cover to be listed in the atlas menus. Absent = `0.2`; `0` lists every layer |
 | `map.fallbackBaseLayerId` | Base layer swapped in when the current base falls below 40% viewport coverage |
 | `map.tileSize512LayerIds` | TileJSON layer identifiers that serve 512px tiles |
 | `geocoder.country` | ISO country code for geocoding; omit to search without a country filter |
