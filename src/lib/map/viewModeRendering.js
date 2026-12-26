@@ -1,4 +1,40 @@
+import { fromLonLat } from "ol/proj";
+import { apply } from "ol/transform";
 import { mapState } from "../state.svelte.js";
+import { getLayerDataById } from "./layerSwitching.js";
+
+// Footprint rings per layer in map coordinates, projected once.
+const footprintRings = new WeakMap();
+
+function getFootprintRings(layer) {
+  if (!footprintRings.has(layer)) {
+    const { type, coordinates } = layer.geometry;
+    const rings = type === "Polygon" ? coordinates : coordinates.flat();
+    footprintRings.set(
+      layer,
+      rings.map((ring) => ring.map((lonLat) => fromLonLat(lonLat))),
+    );
+  }
+  return footprintRings.get(layer);
+}
+
+// Strokes the layer's footprint in screen coordinates. Drawn before the layer's
+// tiles, which cover the inner half of the line.
+function strokeFootprint(ctx, layer, coordinateToPixel) {
+  ctx.beginPath();
+  for (const ring of getFootprintRings(layer)) {
+    ring.forEach((coordinate, i) => {
+      const [x, y] = apply(coordinateToPixel, [...coordinate]);
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    });
+    ctx.closePath();
+  }
+  ctx.lineWidth = 4;
+  ctx.lineJoin = "round";
+  ctx.strokeStyle = layer.properties.outlineColor;
+  ctx.stroke();
+}
 
 // Builds the prerender/postrender handlers that clip the overlay layer's
 // canvas for the spyglass, swipe, and opacity view modes. The getters are
@@ -58,9 +94,20 @@ export function createViewModeHandlers({
         ctx.arc(cx, cy, radius, 0, 2 * Math.PI);
       } else ctx.fillStyle = "rgba(10,10,10,0.85)";
 
+      // Fill behind the overlay, seen where its map doesn't reach
+      const layer = getLayerDataById(mapState.layers.overlay.id);
+      const { backgroundColor, backgroundOpacity, outlineColor } =
+        layer?.properties ?? {};
+      if (backgroundColor) ctx.fillStyle = backgroundColor;
+      ctx.globalAlpha = backgroundOpacity ?? 1;
       ctx.fill();
+      ctx.globalAlpha = 1;
       ctx.stroke();
       ctx.clip();
+
+      if (outlineColor && layer.geometry) {
+        strokeFootprint(ctx, layer, event.frameState.coordinateToPixelTransform);
+      }
 
       // The clip is baked into canvas (device) space by clip(), so restore the
       // context transform for OpenLayers' own drawing of the layer.
