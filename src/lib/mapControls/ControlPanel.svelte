@@ -18,6 +18,7 @@
 
   import instanceVariables from "../../config/instance.json";
   import { annotationsEnabled } from "../../config/features.js";
+  import { isLayerListed } from "../map/layerSwitching.js";
   import { searchConnectors, dataConnectors } from "../../config/research-connections.js";
 
   // The Research tab only appears when the instance gives it content:
@@ -41,9 +42,7 @@
   let referenceLayers = $derived(allLayers.layers.filter(feature => feature.geometry === null));
 
   let visibleLayerCount = $derived(
-    allLayers.layers.filter(
-      (layer) => allLayers.visibility[layer.properties.identifier] > 0.2,
-    ).length,
+    allLayers.layers.filter(isLayerListed).length,
   );
 
   const showHideControls = (e) => {

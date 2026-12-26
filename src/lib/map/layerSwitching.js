@@ -8,6 +8,13 @@ export const getLayerDataById = (layerId) => {
   return allLayers.layers.find((d) => d.properties.identifier === layerId);
 };
 
+const minCoverageToList = instanceVariables.map.minLayerCoverageToList ?? 0.2;
+
+// Whether a layer is offered in the atlas menus for the current view.
+export const isLayerListed = (layer) =>
+  minCoverageToList <= 0 ||
+  allLayers.visibility[layer.properties.identifier] > minCoverageToList;
+
 // True when a slot is currently showing a custom Allmaps WarpedMapLayer
 // rather than a tile layer from the curated list.
 export const isCustomLayer = (slot) => mapState.layers[slot].type === "allmaps";

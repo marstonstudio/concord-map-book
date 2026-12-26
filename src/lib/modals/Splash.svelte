@@ -53,7 +53,7 @@
       action: function () {
         applyMapState({
           center: instanceVariables.defaultStartLocation.center,
-          zoom: 18,
+          zoom: instanceVariables.map.startButtonZoom ?? 18,
         });
       },
     },
@@ -111,7 +111,7 @@
             onSelect={(item) => {
               applyMapState({
                 center: item.center,
-                zoom: 17,
+                zoom: instanceVariables.map.placeZoom ?? 17,
               });
               appState.modals.splash = false;
             }}

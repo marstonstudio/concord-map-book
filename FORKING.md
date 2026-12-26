@@ -18,10 +18,15 @@ Every instance-specific value lives here.
 | `institutionalCredit` | Markdown credit line on the splash screen |
 | `imageCredit` | Array of text lines stamped on images from the Save image button. Absent = the Leventhal Center's credit; `[]` = no credit |
 | `defaultStartLocation` | `name` (button label), `center`, `zoom`, `overlayLayerId`, `baseLayerId` for the "Start at …" button |
+| `defaultViewMode` | View mode at start: `glass`, `swipe-x`, `swipe-y` or `opacity`. Absent = `glass` |
 | `features.annotations` | Enables the user-annotation feature (Supabase-backed). Absent = off. |
 | `features.tours` | Enables guided tours (Supabase-backed). Absent = off. |
 | `contactEmail` | "Get in touch" mailto in the tour list; block hidden when unset |
 | `map.minZoom` | Minimum map zoom |
+| `map.minLayerCoverageToList` | Fraction of the view a layer must cover to be listed in the atlas menus. Absent = `0.2`; `0` lists every layer |
+| `map.lockLayersByDefault` | `true` starts with the layer lock on, so layers aren't switched automatically on map move. Absent = off |
+| `map.startButtonZoom` | Zoom for the "Start at …" button. Absent = `18` |
+| `map.placeZoom`, `map.searchResultZoom`, `map.geolocationZoom` | Zoom after picking a place on the splash screen, choosing a search result, or finding the user's location. Absent = `17` |
 | `map.fallbackBaseLayerId` | Base layer swapped in when the current base falls below 40% viewport coverage |
 | `map.tileSize512LayerIds` | TileJSON layer identifiers that serve 512px tiles |
 | `geocoder.country` | ISO country code for geocoding; omit to search without a country filter |

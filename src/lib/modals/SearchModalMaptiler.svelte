@@ -91,7 +91,7 @@
     const [lon, lat] = result.geometry.coordinates;
     applyMapState({
       center: [lon, lat],
-      zoom: 17,
+      zoom: instanceVariables.map.searchResultZoom ?? 17,
       dropPin: true,
     });
     searchText = result.place_name || result.properties.name;

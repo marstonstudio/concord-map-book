@@ -1,3 +1,5 @@
+import instanceVariables from "../config/instance.json";
+
 export const appState = $state({
     layersLoaded: false,
     modals: {
@@ -40,7 +42,7 @@ export const mapState = $state({
     zoom: null,
     extent: null,
     rotation: null,
-    lockLayers: false,
+    lockLayers: instanceVariables.map.lockLayersByDefault ?? false,
     // Name of the dataConnector currently loading or loaded onto the scratch
     // layer (null when none). Drives the persistent on-map badge.
     activeDataConnectorName: null,
