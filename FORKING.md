@@ -16,6 +16,7 @@ Every instance-specific value lives here.
 | `geographicCoverage` | Phrase describing the covered region on the splash screen |
 | `institutionalShortName` | Institution name in the page title |
 | `institutionalCredit` | Markdown credit line on the splash screen |
+| `imageCredit` | Array of text lines stamped on images from the Save image button. Absent = the Leventhal Center's credit; `[]` = no credit |
 | `defaultStartLocation` | `name` (button label), `center`, `zoom`, `overlayLayerId`, `baseLayerId` for the "Start at …" button |
 | `features.annotations` | Enables the user-annotation feature (Supabase-backed). Absent = off. |
 | `features.tours` | Enables guided tours (Supabase-backed). Absent = off. |
