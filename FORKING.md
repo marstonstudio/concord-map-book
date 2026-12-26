@@ -25,6 +25,7 @@ Every instance-specific value lives here.
 | `map.minZoom` | Minimum map zoom |
 | `map.minLayerCoverageToList` | Fraction of the view a layer must cover to be listed in the atlas menus. Absent = `0.2`; `0` lists every layer |
 | `map.lockLayersByDefault` | `true` starts with the layer lock on, so layers aren't switched automatically on map move. Absent = off |
+| `map.defaultOpacity` | Overlay opacity at start in opacity mode, in percent (0–100). Absent = `50` |
 | `map.startButtonZoom` | Zoom for the "Start at …" button. Absent = `18` |
 | `map.placeZoom`, `map.searchResultZoom`, `map.geolocationZoom` | Zoom after picking a place on the splash screen, choosing a search result, or finding the user's location. Absent = `17` |
 | `map.fallbackBaseLayerId` | Base layer swapped in when the current base falls below 40% viewport coverage |
