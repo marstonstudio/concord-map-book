@@ -1,75 +1,63 @@
 {
-    "baseURL": "https://atlascope.org",
-    "name": "Boston",
-    "tagline": "is a tool for exploring historic urban atlases in metropolitan Boston and telling stories about how places have changed over time",
-    "geographicCoverage": "the Boston metropolitan area",
-    "institutionalShortName": "Leventhal Map & Education Center",
-    "institutionalCredit": "A project of the [Leventhal Map & Education Center at the Boston Public Library](https://www.leventhalmap.org)",
+    "baseURL": "https://concordmapbook.org",
+    "name": "Concord",
+    "tagline": "is a tool for exploring historic maps of Concord, Massachusetts and how the town has changed over time",
+    "geographicCoverage": "Concord, Massachusetts",
+    "institutionalShortName": "Independent Concord instance",
+    "institutionalCredit": "An independent project by Jonathan Marston, built with [Atlascope](https://www.atlascope.org) from the [Leventhal Map & Education Center](https://www.leventhalmap.org) at the Boston Public Library. Sanborn maps: Library of Congress, Geography and Map Division, Sanborn Maps Collection. Basemap, aerial imagery and historic inventory: Bureau of Geographic Information (MassGIS), Commonwealth of Massachusetts, Executive Office of Technology and Security Services. Georeferenced with [Allmaps](https://allmaps.org).",
     "defaultStartLocation": {
-        "name": "BPL",
+        "name": "Concord",
         "center": [
-            -71.07733477136398,
-            42.34962571323688
+            -71.35,
+            42.458
         ],
-        "zoom": 18,
-        "overlayLayerId": "ark:/76611/al7rtfm98",
-        "baseLayerId": "maptiler-streets"
+        "zoom": 14,
+        "overlayLayerId": "concord-walker-1906",
+        "baseLayerId": "massgis-basemap"
     },
     "features": {
-        "annotations": true,
-        "tours": true
+        "annotations": false,
+        "tours": false
     },
-    "contactEmail": "frontdesk@leventhalmap.org",
+    "contactEmail": "",
     "map": {
-        "minZoom": 14,
-        "fallbackBaseLayerId": "maptiler-streets",
-        "tileSize512LayerIds": [
-            "maptiler-streets"
-        ]
+        "minZoom": 13,
+        "fallbackBaseLayerId": "massgis-basemap",
+        "tileSize512LayerIds": []
     },
     "geocoder": {
         "country": "us"
     },
-    "coverageDescriptiveList": "https://s3.us-east-2.wasabisys.com/urbanatlases/extents/coverage-list.json",
-    "volumeExtentsFile": "https://s3.us-east-2.wasabisys.com/urbanatlases/extents/boston-volume-extents.topojson",
-    "footprintsDissolved": "https://s3.us-east-2.wasabisys.com/urbanatlases/extents/extents-dissolved.geojson",
-    "geocodeKey": "DY88zutnCSJjg1OmMrUF",
+    "coverageDescriptiveList": "https://data.concordmapbook.org/extents/coverage-list.json",
+    "volumeExtentsFile": "https://data.concordmapbook.org/extents/concord-volume-extents.topojson",
+    "footprintsDissolved": "https://data.concordmapbook.org/extents/extents-dissolved.geojson",
+    "geocodeKey": "rBQFWyuY0UFTSppmVEmY",
     "aboutPage": "https://www.leventhalmap.org/projects/digital-projects/atlascope/",
     "outOfBoundsMessage": {
-        "url": "https://www.leventhalmap.org/donate/sponsor-an-atlas/",
-        "text": "Help us extend the coverage in Atlascope by sponsoring an atlas"
+        "url": "https://www.atlascope.org",
+        "text": "Explore other places in Atlascope"
     },
-    "splashPageNoteMessage": {
-        "url": "https://www.leventhalmap.org/donate/sponsor-an-atlas/",
-        "text": "Help us extend the coverage in Atlascope by sponsoring an atlas"
-    },
-    "gaMeasurementId": "G-5K9LGW88CS",
+    "splashPageNoteMessage": null,
+    "gaMeasurementId": "",
     "metaTags": {
-        "title": "Atlascope Boston",
-        "description": "Atlascope Boston is a tool for exploring historic urban atlases in metropolitan Boston and telling stories about how places have changed over time. A project of the Leventhal Map & Education Center at the Boston Public Library.",
-        "canonical": "https://www.atlascope.org",
+        "title": "Atlascope Concord",
+        "description": "A map viewer for exploring historic maps of Concord, Massachusetts and how the town has changed over time.",
+        "canonical": "https://concordmapbook.org",
         "openGraph": {
-            "url": "https://www.atlascope.org",
-            "title": "Atlascope Boston",
-            "description": "Atlascope Boston is a tool for exploring historic urban atlases in metropolitan Boston and telling stories about how places have changed over time. A project of the Leventhal Map & Education Center at the Boston Public Library.",
-            "images": [
-                {
-                    "url": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54z607b/913,353,4051,2501/,800/0/default.jpg",
-                    "width": 1296,
-                    "height": 800,
-                    "alt": "Excerpt from an 1898 atlas plate showing the Boston Public Library and buildings, streets, and other urban features nearby in Copley Square."
-                }
-            ],
-            "site_name": "Leventhal Map & Education Center"
+            "url": "https://concordmapbook.org",
+            "title": "Atlascope Concord",
+            "description": "A map viewer for exploring historic maps of Concord, Massachusetts and how the town has changed over time.",
+            "images": [],
+            "site_name": "Atlascope Concord"
         },
         "twitter": {
-            "handle": "@bplmaps",
-            "site": "@bplmaps",
-            "cardType": "summary_large_image",
-            "title": "Atlascope Boston",
-            "description": "Atlascope Boston is a tool for exploring historic urban atlases in metropolitan Boston and telling stories about how places have changed over time. A project of the Leventhal Map & Education Center at the Boston Public Library.",
-            "image": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:9g54z607b/913,353,4051,2501/,800/0/default.jpg",
-            "imageAlt": "Excerpt from an 1898 atlas plate showing the Boston Public Library and buildings, streets, and other urban features nearby in Copley Square."
+            "handle": "",
+            "site": "",
+            "cardType": "summary",
+            "title": "Atlascope Concord",
+            "description": "A map viewer for exploring historic maps of Concord, Massachusetts and how the town has changed over time.",
+            "image": "",
+            "imageAlt": ""
         }
     }
 }
