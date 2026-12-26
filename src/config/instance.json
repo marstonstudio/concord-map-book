@@ -20,7 +20,6 @@
         "overlayLayerId": "concord-walker-1906",
         "baseLayerId": "massgis-basemap"
     },
-    "defaultViewMode": "opacity",
     "features": {
         "annotations": false,
         "tours": false
@@ -30,7 +29,6 @@
         "minZoom": 13,
         "minLayerCoverageToList": 0,
         "lockLayersByDefault": true,
-        "defaultOpacity": 75,
         "startButtonZoom": 14,
         "placeZoom": 17,
         "searchResultZoom": 17,
