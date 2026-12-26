@@ -20,6 +20,7 @@
         "overlayLayerId": "concord-walker-1906",
         "baseLayerId": "massgis-basemap"
     },
+    "defaultViewMode": "opacity",
     "features": {
         "annotations": false,
         "tours": false
@@ -27,6 +28,12 @@
     "contactEmail": "",
     "map": {
         "minZoom": 13,
+        "minLayerCoverageToList": 0,
+        "lockLayersByDefault": true,
+        "startButtonZoom": 14,
+        "placeZoom": 17,
+        "searchResultZoom": 17,
+        "geolocationZoom": 17,
         "fallbackBaseLayerId": "massgis-basemap",
         "tileSize512LayerIds": []
     },
