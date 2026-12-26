@@ -35,9 +35,7 @@
     const urlParams = parseUrlParams(
       window.location.hash.substring(2).split("?")[0],
     );
-    mapState.viewMode = urlParams.mode
-      ? urlParams.mode
-      : (instanceVariables.defaultViewMode ?? "glass");
+    mapState.viewMode = urlParams.mode ? urlParams.mode : "glass";
     mapState.center = urlParams.center
       ? urlParams.center.split(",").map(Number)
       : instanceVariables.defaultStartLocation.center;

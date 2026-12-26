@@ -18,7 +18,6 @@ Every instance-specific value lives here.
 | `institutionalCredit` | Markdown credit line on the splash screen |
 | `imageCredit` | Array of text lines stamped on images from the Save image button. Absent = the Leventhal Center's credit; `[]` = no credit |
 | `defaultStartLocation` | `name` (button label), `center`, `zoom`, `overlayLayerId`, `baseLayerId` for the "Start at …" button |
-| `defaultViewMode` | View mode at start: `glass`, `swipe-x`, `swipe-y` or `opacity`. Absent = `glass` |
 | `features.annotations` | Enables the user-annotation feature (Supabase-backed). Absent = off. |
 | `features.tours` | Enables guided tours (Supabase-backed). Absent = off. |
 | `contactEmail` | "Get in touch" mailto in the tour list; block hidden when unset |
