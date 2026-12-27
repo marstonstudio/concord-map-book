@@ -36,7 +36,7 @@
         {#key photo.image}
           <img
             src={photo.image}
-            alt={photo.title}
+            alt={photo.title || `Photograph at ${photo.source}`}
             class="max-h-full max-w-full"
             onerror={() => failedUrls.push(photo.image)}
           />
@@ -47,15 +47,19 @@
         >
       {/if}
     </span>
-    <span
-      class="mt-2 line-clamp-3 font-semibold text-blue-700 group-hover:underline"
-      title={photo.title}>{photo.title}</span
-    >
+    {#if photo.title}
+      <span
+        class="mt-2 line-clamp-3 font-semibold text-blue-700 group-hover:underline"
+        title={photo.title}>{photo.title}</span
+      >
+    {/if}
   </a>
 
-  <p class="mt-1 text-xs text-gray-700">
-    {[photo.creator, photo.date].filter(Boolean).join(", ")}
-  </p>
+  {#if photo.creator || photo.date}
+    <p class="mt-1 text-xs text-gray-700">
+      {[photo.creator, photo.date].filter(Boolean).join(", ")}
+    </p>
+  {/if}
   <p class="mt-1 text-xs text-gray-600">
     {[photo.holder, photo.source].filter(Boolean).join(", via ")}
     {#if photo.license}
