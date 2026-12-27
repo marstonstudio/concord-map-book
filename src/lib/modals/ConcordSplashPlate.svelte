@@ -26,7 +26,7 @@
 
   // Once, after the pictures have loaded, the slider glides aside and back to
   // show that it moves; any press, key or year tab ends it
-  const HINT = { delay: 700, duration: 1800, distance: 18 };
+  const HINT = { delay: 1000, duration: 2200, distance: 5 };
   let plateElement;
   let frame;
 
@@ -61,7 +61,10 @@
   }
 
   function open() {
-    trackEvent("feature_used", { feature_name: "open_plate" });
+    trackEvent("landing_enter", {
+      feature_name: "explore_map",
+      map_id: plate.layer,
+    });
     appState.modals.splash = false;
     applyMapState({
       overlay: plate.layer,
@@ -111,6 +114,7 @@
 <style>
   .page {
     --handle: 44px;
+    font-variant-numeric: tabular-nums;
     position: relative;
     display: flex;
     flex-direction: column;
@@ -291,6 +295,11 @@
     .plate {
       flex: none;
       height: min(75vw, 26rem);
+    }
+
+    .open {
+      padding: 0.65rem 1rem;
+      font-size: 1rem;
     }
 
     .tabs {

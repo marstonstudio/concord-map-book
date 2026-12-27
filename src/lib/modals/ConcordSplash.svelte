@@ -16,9 +16,18 @@
   import LoadingSpinner from "../ui/LoadingSpinner.svelte";
   import SplashPlate from "./ConcordSplashPlate.svelte";
 
+  // landing_view and landing_enter together show how many visitors go on from
+  // this page into the map, and which way they take
+  let viewCounted = false;
+  $effect(() => {
+    if (!appState.layersLoaded || viewCounted) return;
+    viewCounted = true;
+    trackEvent("landing_view");
+  });
+
   let buttons = [
     {
-      id: "find",
+      id: "my_location",
       text: "Find my location",
       icon: faLocationArrow,
       action: function () {
@@ -34,7 +43,7 @@
       },
     },
     {
-      id: "start",
+      id: "concord_center",
       text: `Start at ${instanceVariables.defaultStartLocation.name}`,
       icon: faLandmark,
       action: function () {
@@ -80,6 +89,7 @@
             label={button.text}
             icon={button.icon}
             onclick={() => {
+              trackEvent("landing_enter", { feature_name: button.id });
               appState.modals.splash = false;
               button.action();
             }}
@@ -94,6 +104,7 @@
           <CoverageComboBox
             placeholder="Choose a place…"
             onSelect={(item) => {
+              trackEvent("landing_enter", { feature_name: "place_list" });
               trackEvent("start_place", { place_name: item.name });
               applyMapState({
                 overlay: item.overlay,
@@ -218,7 +229,7 @@
 
   .start-buttons > div,
   .places {
-    width: 16rem;
+    width: 17.5rem;
     max-width: 100%;
   }
 
