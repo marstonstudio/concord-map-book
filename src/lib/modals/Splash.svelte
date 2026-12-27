@@ -110,8 +110,9 @@
           <CoverageComboBox
             onSelect={(item) => {
               applyMapState({
+                overlay: item.overlay,
                 center: item.center,
-                zoom: 17,
+                zoom: item.zoom ?? 17,
               });
               appState.modals.splash = false;
             }}
