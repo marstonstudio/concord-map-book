@@ -4,7 +4,7 @@
   let searchTerm = $state("");
   let selectedItem = $state(null);
   let isOpen = $state(false);
-  let { onSelect } = $props();
+  let { onSelect, placeholder = "Coverage includes…" } = $props();
   let highlightedIndex = $state(-1);
 
   let items = $state([]);
@@ -88,7 +88,7 @@
       onblur={handleBlur}
       onkeydown={handleKeyDown}
       class="w-full px-4 py-2 text-sm border-2 bg-white/80 border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-      placeholder="Coverage includes…"
+      {placeholder}
     />
 
     {#if isOpen && filteredItems.length > 0}

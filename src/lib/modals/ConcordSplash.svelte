@@ -6,7 +6,7 @@
     faQuestionCircle,
   } from "@fortawesome/free-solid-svg-icons";
 
-  import { appState, allLayers } from "../state.svelte.js";
+  import { appState } from "../state.svelte.js";
   import { applyMapState } from "../map/mapActions.js";
   import { trackEvent } from "../helpers/trackEvent.js";
   import instanceVariables from "../../config/instance.json";
@@ -15,9 +15,6 @@
   import CoverageComboBox from "../ui/CoverageComboBox.svelte";
   import LoadingSpinner from "../ui/LoadingSpinner.svelte";
   import SplashPlate from "./ConcordSplashPlate.svelte";
-
-  let referenceLayers = $derived(allLayers.layers.filter(feature => feature.geometry === null));
-  let layerCount = $derived(allLayers.layers.length > 0 ? allLayers.layers.length - referenceLayers.length : "...");
 
   let buttons = [
     {
@@ -63,11 +60,10 @@
 >
   <div id="splash-inner">
     <img class="logo" src={theme.logo} alt={instanceVariables.appName} />
-    <h1 class="text-xl md:text-2xl font-bold mb-3">{theme.heading}</h1>
-    <p>
-      {layerCount} maps of Concord, from 1794 to 1918. Try one here, then open it
-      to move around, zoom in and find your street.
-    </p>
+    <h1>
+      A collection of historical maps of Concord from 1794 to 1918, laid over the
+      town of today.
+    </h1>
     <p class="question text-xl font-bold">How do you want to start exploring?</p>
     {#if !appState.layersLoaded}
       <div class="grid place-items-center mt-3">
@@ -78,7 +74,7 @@
       </div>
     {/if}
     <div class="my-5 start-buttons">
-      <div class="flex justify-center max-w-full flex-wrap">
+      <div>
         {#each buttons as button}
           <LightIconButton
             label={button.text}
@@ -94,8 +90,9 @@
     </div>
     {#if coverageData}
       <div class="py-3">
-        <div class="relative inline-block text-left w-auto">
+        <div class="places relative text-left">
           <CoverageComboBox
+            placeholder="Choose a place…"
             onSelect={(item) => {
               trackEvent("start_place", { place_name: item.name });
               applyMapState({
@@ -111,12 +108,11 @@
     {/if}
 
     <div>
-      <p class="font-light text-xs md:text-sm mt-5">
+      <p class="mt-5">
         An independent project by <a href="https://github.com/marstonstudio">Jonathan Marston</a>,
         built with <a href="https://www.atlascope.org">Atlascope</a> from the
         <a href="https://www.leventhalmap.org">Leventhal Map & Education Center</a>
-        at the Boston Public Library. Aerial photo: MassGIS. Full map credits on
-        the About page.
+        at the Boston Public Library. Aerial photo: MassGIS.
       </p>
     </div>
     {#if instanceVariables.aboutPage}
@@ -220,8 +216,18 @@
     margin-bottom: 0;
   }
 
-  .start-buttons > div {
-    justify-content: flex-start;
+  .start-buttons > div,
+  .places {
+    width: 16rem;
+    max-width: 100%;
+  }
+
+  .start-buttons :global(div:has(> button)) {
+    margin-right: 0;
+  }
+
+  .start-buttons :global(button) {
+    width: 100%;
   }
 
   /* On a phone: one page, with the map plate right after the introduction */
@@ -253,8 +259,9 @@
       order: 1;
     }
 
-    .start-buttons > div {
-      justify-content: center;
+    .start-buttons > div,
+    .places {
+      margin: 0 auto;
     }
   }
 </style>

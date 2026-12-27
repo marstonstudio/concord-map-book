@@ -40,5 +40,7 @@
     {:else if appState.modals.allmaps}
         <AllmapsUrlModal />
     {/if}
-    <ModalCloserButton onclick={closeAllModals} />
+    {#if !appState.modals.splash}
+        <ModalCloserButton onclick={closeAllModals} />
+    {/if}
 </div>

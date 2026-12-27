@@ -1,4 +1,5 @@
 <script>
+  import { onMount } from "svelte";
   import Fa from "svelte-fa";
   import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
 
@@ -9,11 +10,10 @@
   const CENTER = [-71.3497, 42.4602];
   const START = "concord-walker-1906";
 
-  // Each picture shows the same spot; the two oldest maps are drawn too coarsely
-  // for the close view, so they come with a wider picture of today
+  // Every picture is cut to exactly the same frame, so only the map changes
   const plates = [
-    { layer: "concord-wood-1794", year: "1794", name: "Plan of Concord", today: "today-wide", zoom: 15 },
-    { layer: "concord-hales-1830", year: "1830", name: "Hales", today: "today-mid", zoom: 16 },
+    { layer: "concord-wood-1794", year: "1794", name: "Plan of Concord" },
+    { layer: "concord-hales-1830", year: "1830", name: "Hales" },
     { layer: "concord-walling-1852", year: "1852", name: "Walling" },
     { layer: "concord-centennial-1875", year: "1875", name: "Blaisdell" },
     { layer: "concord-walker-1889", year: "1889", name: "Walker" },
@@ -24,7 +24,37 @@
   let plate = $state.raw(plates.find((p) => p.layer === START));
   let position = $state(56);
 
+  // Once, after the pictures have loaded, the slider glides aside and back to
+  // show that it moves; any press, key or year tab ends it
+  const HINT = { delay: 700, duration: 1800, distance: 18 };
+  let plateElement;
+  let frame;
+
+  function stopHint() {
+    cancelAnimationFrame(frame);
+    frame = null;
+  }
+
+  onMount(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const from = position;
+    const pictures = [...plateElement.querySelectorAll("img")];
+    frame = requestAnimationFrame(function wait(start) {
+      if (!pictures.every((img) => img.complete)) {
+        frame = requestAnimationFrame(wait);
+        return;
+      }
+      frame = requestAnimationFrame(function glide(now) {
+        const t = Math.min(Math.max((now - start - HINT.delay) / HINT.duration, 0), 1);
+        position = from - (HINT.distance * (1 - Math.cos(2 * Math.PI * t))) / 2;
+        frame = t < 1 ? requestAnimationFrame(glide) : null;
+      });
+    });
+    return stopHint;
+  });
+
   function turnTo(p) {
+    stopHint();
     if (p === plate) return;
     plate = p;
     trackEvent("plate_view", { map_id: p.layer });
@@ -36,14 +66,14 @@
     applyMapState({
       overlay: plate.layer,
       center: CENTER,
-      zoom: plate.zoom ?? 17,
+      zoom: 16.3,
     });
   }
 </script>
 
 <div class="page">
-  <div class="plate" style:--position={position / 100}>
-    <img src="/landing/{plate.today ?? 'today'}.webp" alt="The same place today" />
+  <div class="plate" bind:this={plateElement} style:--position={position / 100}>
+    <img class="today" src="/landing/today.webp" alt="The same place today" />
     <img class="old" src="/landing/{plate.year}.webp" alt="{plate.year} {plate.name}" />
     <span class="line"></span>
     <span class="label left-3">{plate.year}</span>
@@ -52,8 +82,10 @@
       type="range"
       min="0"
       max="100"
-      step="0.5"
+      step="0.1"
       bind:value={position}
+      onpointerdown={stopHint}
+      onkeydown={stopHint}
       aria-label="Compare {plate.year} with today"
     />
     <button
@@ -64,10 +96,6 @@
       >Explore the full {plate.year} map
       <Fa icon={faArrowRight} class="inline ml-1" /></button
     >
-  </div>
-  <div class="caption">
-    <span><strong>{plate.year}</strong> · {plate.name}</span>
-    <span>A small sample: Concord Center</span>
   </div>
   <div class="tabs">
     {#each plates as p}
@@ -86,7 +114,7 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    padding: 26px 26px 16px 42px;
+    padding: 26px 26px 26px 42px;
     border: 9px solid var(--atlas-cover);
     border-left: 0;
     border-radius: 0 12px 12px 0;
@@ -97,7 +125,7 @@
     position: relative;
     flex: 1;
     min-height: 0;
-    max-height: calc(100vh - 130px);
+    max-height: calc(100vh - 105px);
     overflow: hidden;
     border: 1px solid var(--splash-accent);
     outline: 3px double var(--splash-accent);
@@ -118,6 +146,11 @@
     --cut: calc(
       var(--handle) / 2 + (100% - var(--handle)) * var(--position)
     );
+  }
+
+  /* A dark winter photo, lifted to sit better beside the pale old maps */
+  .today {
+    filter: brightness(1.3);
   }
 
   .old {
@@ -217,14 +250,6 @@
     background: var(--splash-accent);
   }
 
-  .caption {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    column-gap: 1rem;
-    margin-top: 14px;
-  }
-
   .tabs {
     position: absolute;
     left: calc(100% + 9px);
@@ -272,15 +297,17 @@
       position: static;
       flex-flow: row wrap;
       justify-content: center;
-      gap: 4px;
-      margin-top: 12px;
+      gap: 5px;
+      margin-top: 20px;
     }
 
     .tabs button,
     .tabs button[aria-pressed="true"] {
-      padding: 0.35rem 0.45rem;
+      flex: 1;
+      max-width: 4.5rem;
+      padding: 0.7rem 0;
       border-radius: 6px;
-      font-size: 0.8rem;
+      font-size: 0.85rem;
       box-shadow: none;
     }
 
