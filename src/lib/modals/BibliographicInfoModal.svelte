@@ -4,6 +4,7 @@
 
   import SvelteMarkdown from "@humanspeak/svelte-markdown";
   import TileJsonUrlFetcher from "../helpers/TileJsonUrlFetcher.svelte";
+  import ExternalLinkRenderer from "../helpers/ExternalLinkRenderer.svelte";
 
   import { mapState, allLayers } from "../state.svelte.js";
   import instanceVariables from "../../config/instance.json";
@@ -45,7 +46,12 @@
               </div>
             {/if}
           {:else}
-          <SvelteMarkdown source={block.p.bibliographicEntry} />
+          <div class="bibliographic-entry">
+            <SvelteMarkdown
+              source={block.p.bibliographicEntry}
+              renderers={{ link: ExternalLinkRenderer }}
+            />
+          </div>
 
           {#if block.p.sponsors && block.p.sponsors.length > 0}
           <p class="my-3">
@@ -115,6 +121,11 @@
     border-radius: 5px;
     padding: 20px;
     min-height: 200px;
+  }
+
+  .bibliographic-entry :global(a) {
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
 
 </style>
