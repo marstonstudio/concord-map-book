@@ -125,16 +125,18 @@
         <SvelteMarkdown source={instanceVariables.institutionalCredit} />
       </p>
     </div>
-    <div class="my-3">
-      <LightIconButton
-        icon={faQuestionCircle}
-        label="About & Credits"
-        size="sm"
-        onclick={() => {
-          window.open(instanceVariables.aboutPage);
-        }}
-      />
-    </div>
+    {#if instanceVariables.aboutPage}
+      <div class="my-3">
+        <LightIconButton
+          icon={faQuestionCircle}
+          label="About & Credits"
+          size="sm"
+          onclick={() => {
+            window.open(instanceVariables.aboutPage);
+          }}
+        />
+      </div>
+    {/if}
     {#if instanceVariables.splashPageNoteMessage}
       <div class="mt-2">
         <p>

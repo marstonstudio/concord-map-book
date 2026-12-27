@@ -30,7 +30,7 @@ Every instance-specific value lives here.
 | `volumeExtentsFile` | URL of the layer-extents TopoJSON (see §4) |
 | `footprintsDissolved` | URL of a dissolved-coverage GeoJSON; its bbox constrains MapTiler geocoding queries and its polygon filters the results |
 | `geocodeKey` | MapTiler API key |
-| `aboutPage` | External "About & Credits" URL |
+| `aboutPage` | External "About & Credits" URL; empty = button hidden |
 | `outOfBoundsMessage` | `{url, text}` banner link when no layers cover the viewport |
 | `splashPageNoteMessage` | `{url, text}` note link at the bottom of the splash; optional |
 | `gaMeasurementId` | Google Analytics 4 id; omit to disable analytics entirely |
