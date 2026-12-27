@@ -68,4 +68,13 @@ export const dataConnectors = [
                 .find((v) => v) || "Unnamed resource",
         targetUrl: (props) => `https://mhc-macris.net/details?mhcid=${props.MHCN}`,
     },
+    {
+        name: "Historic photographs",
+        hiddenOnMobile: false,
+        queryUrl: () => "https://data.concordmapbook.org/points/concord-photos.geojson",
+        loadsAll: true,
+        label: (props) => props.title,
+        targetUrl: () => "",
+        photos: (props) => props.photos,
+    },
 ];

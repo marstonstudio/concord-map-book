@@ -1,6 +1,9 @@
 <script>
   // The photographs of one map point, shown one at a time in its popup. Each
   // opens its own page at the library that holds it.
+  import { onMount } from "svelte";
+  import { trackEvent } from "../helpers/trackEvent.js";
+
   let { photos } = $props();
 
   let index = $state(0);
@@ -11,6 +14,11 @@
   const step = (by) => {
     index = (index + by + photos.length) % photos.length;
   };
+
+  const trackLink = () =>
+    trackEvent("feature_used", { feature_name: "photo_link" });
+
+  onMount(() => trackEvent("feature_used", { feature_name: "photo_view" }));
 </script>
 
 <div class="mt-2 -mr-3.5 w-60">
@@ -18,6 +26,7 @@
     href={photo.url}
     target="_blank"
     rel="noopener noreferrer"
+    onclick={trackLink}
     class="group block"
   >
     <span
