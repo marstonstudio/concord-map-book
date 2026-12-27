@@ -23,7 +23,8 @@
     },
     "features": {
         "annotations": false,
-        "tours": false
+        "tours": false,
+        "usageEvents": true
     },
     "contactEmail": "",
     "map": {

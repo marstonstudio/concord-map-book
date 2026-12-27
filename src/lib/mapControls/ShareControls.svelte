@@ -11,6 +11,7 @@
 
   import { appURL, shareViewURL } from "../helpers/shareURLs.js";
   import { hasCustomLayer } from "../map/layerSwitching.js";
+  import { trackEvent } from "../helpers/trackEvent.js";
   import instanceVariables from "../../config/instance.json";
 
   const appName = instanceVariables.appName ?? "Atlascope";
@@ -27,6 +28,7 @@
   });
 
   function copyURL() {
+    trackEvent("feature_used", { feature_name: "share" });
     urlField.select();
     urlField.setSelectionRange(0, 99999);
     let messageSuffix = showView
@@ -108,6 +110,7 @@
           label="Share app"
           icon={faMobileAlt}
           onclick={() => {
+            trackEvent("feature_used", { feature_name: "share" });
             navigator.share({ title: appName, url: shareURLs.app });
           }}
         />
@@ -116,6 +119,7 @@
             label="Share view"
             icon={faStreetView}
             onclick={() => {
+              trackEvent("feature_used", { feature_name: "share" });
               navigator.share({ title: appName, url: shareURLs.view });
             }}
           />

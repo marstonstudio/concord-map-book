@@ -15,8 +15,9 @@
   import ModalWrapper from "./lib/modals/ModalWrapper.svelte";
 
   import GoogleAnalytics from "./lib/helpers/GoogleAnalytics.svelte";
+  import UsageEvents from "./lib/helpers/UsageEvents.svelte";
 
-  import { toursEnabled } from "./config/features.js";
+  import { toursEnabled, usageEventsEnabled } from "./config/features.js";
   import { mapState, appState, allLayers } from "./lib/state.svelte.js";
 
   // The tour player is optional per instance and only needed once a tour
@@ -73,6 +74,9 @@
 </svelte:head>
 
 <GoogleAnalytics gaPropertyId={instanceVariables.gaMeasurementId} />
+{#if usageEventsEnabled && appState.layersLoaded}
+  <UsageEvents />
+{/if}
 
 <div id="wraps-all">
   {#if appState.layersLoaded}

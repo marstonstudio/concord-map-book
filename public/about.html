@@ -6,13 +6,6 @@
   <link rel="icon" href="/favicon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>About · Concord Map Book</title>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JQEPK9YLKX"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-    gtag('config', 'G-JQEPK9YLKX');
-  </script>
   <style>
     body { margin: 0; color: #2b2118; background: #fbf8f0; font: 17px/1.6 "Inter Variable", Inter, system-ui, sans-serif; }
     main { max-width: 44rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
@@ -25,6 +18,19 @@
     small { color: #6b5b48; }
     .open { display: inline-block; margin-top: .5rem; padding: .55rem 1.1rem; border-radius: .5rem; color: #fff; background: #3c2d1e; text-decoration: none; font-weight: 600; }
   </style>
+  <script>
+    // Only the published site counts visits, never a local copy
+    if (location.hostname.endsWith("concordmapbook.org")) {
+      const script = document.createElement("script");
+      script.async = true;
+      script.src = "https://www.googletagmanager.com/gtag/js?id=G-JQEPK9YLKX";
+      document.head.append(script);
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-JQEPK9YLKX");
+    }
+  </script>
 </head>
 
 <body>
@@ -80,7 +86,7 @@
     </ul>
 
     <h2>Visitor counts</h2>
-    <p>This site uses Google Analytics to count visits. It sets cookies and sends Google information about your visit, such as the page you opened and the kind of device you use.</p>
+    <p>This site uses Google Analytics to count visits. It sets cookies and sends Google information about your visit, such as the page you opened and the kind of device you use. It also counts which maps, starting places and features are used. It does not record what you type in the search box or where you are looking on the map.</p>
   </main>
 </body>
 

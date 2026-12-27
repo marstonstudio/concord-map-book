@@ -11,6 +11,7 @@
 
   import { appState, allLayers } from "../state.svelte.js";
   import { applyMapState } from "../map/mapActions.js";
+  import { trackEvent } from "../helpers/trackEvent.js";
   import instanceVariables from "../../config/instance.json";
   import { toursEnabled } from "../../config/features.js";
 
@@ -126,6 +127,7 @@
         <div class="relative inline-block text-left w-auto">
           <CoverageComboBox
             onSelect={(item) => {
+              trackEvent("start_place", { place_name: item.name });
               applyMapState({
                 overlay: item.overlay,
                 center: item.center,
