@@ -56,7 +56,7 @@
       disabled={mapState.scratchLoading}
       onclick={() => clearScratchData()}>Clear data</button
     >
-    {#if !mapState.scratchLayerId}
+    {#if mapState.scratchReloadable}
     <button
       class="rounded px-3 py-1 text-sm font-semibold {reloadEnabled
         ? 'bg-indigo-500 text-white hover:bg-indigo-600 cursor-pointer'

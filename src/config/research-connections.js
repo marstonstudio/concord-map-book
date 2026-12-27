@@ -12,6 +12,11 @@
 //       label(props)   → text label drawn on each point (props = a GeoJSON
 //                        feature's `properties` object).
 //       targetUrl(props) → URL the point's popup links to.
+//       loadsAll       → optional; true when every query returns the whole set,
+//                        so the badge offers no reload for a new area.
+//       photos(props)  → optional; photographs to show in the popup, a list of
+//                        { title, url, source } with optional image, date,
+//                        creator, collection, holder, license and licenseUrl.
 //     Only Point geometries in the response are rendered.
 //
 // This file is part of the fork-and-edit config surface (see FORKING.md §2):

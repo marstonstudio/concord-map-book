@@ -161,8 +161,9 @@ The three URLs in `instance.json` point at data you host (S3 or similar):
   Optional: `properties.points` (`{name, url}`) gives a layer its own points,
   shown while it is the overlay or base layer (`\n` in the name breaks the
   line in the on-map badge). The URL is a GeoJSON of Point
-  features with a `title`, and optionally a `url` and `links`
-  (`[{label, url}]`) for the click popup.
+  features with a `title`, and optionally a `url`, `links`
+  (`[{label, url}]`) and `photos` (see `research-connections.js`) for the
+  click popup.
 - **`coverageDescriptiveList`** — JSON array for the splash search combobox.
 - **`footprintsDissolved`** — GeoJSON `GeometryCollection` whose first
   geometry is the dissolved coverage polygon. Its bounding box is the

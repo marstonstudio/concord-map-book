@@ -144,6 +144,7 @@ export async function loadScratchData(connector, bbox) {
   activeConnector = connector;
   mapState.activeDataConnectorName = connector.name;
   mapState.scratchLayerId = connector.layerId ?? null;
+  mapState.scratchReloadable = !connector.layerId && !connector.loadsAll;
   mapState.scratchLoading = true;
   mapState.scratchReloadAvailable = false;
 
@@ -167,6 +168,7 @@ export async function loadScratchData(connector, bbox) {
       f.set("_label", label || "Unnamed resource");
       f.set("_targetUrl", connector.targetUrl(props));
       f.set("_links", connector.links?.(props));
+      f.set("_photos", connector.photos?.(props));
     });
 
     scratchSource.clear();
@@ -193,6 +195,7 @@ export function layerPointsConnector(layerIds) {
     label: (props) => props.title,
     targetUrl: (props) => props.url,
     links: (props) => props.links,
+    photos: (props) => props.photos,
   };
 }
 
