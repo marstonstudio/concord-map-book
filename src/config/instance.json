@@ -12,10 +12,10 @@
         "Built with Atlascope, Leventhal Map & Education Center"
     ],
     "defaultStartLocation": {
-        "name": "Concord",
+        "name": "Concord Center",
         "center": [
-            -71.35,
-            42.458
+            -71.3503,
+            42.4598
         ],
         "zoom": 14,
         "overlayLayerId": "concord-walker-1906",
@@ -30,7 +30,7 @@
         "minZoom": 13,
         "minLayerCoverageToList": 0,
         "lockLayersByDefault": true,
-        "startButtonZoom": 14,
+        "startButtonZoom": 16.5,
         "placeZoom": 17,
         "searchResultZoom": 17,
         "geolocationZoom": 17,
