@@ -124,6 +124,8 @@
   }
 
   .bibliographic-entry :global(a) {
+    color: var(--color-red-900);
+    font-weight: 600;
     text-decoration: underline;
     text-underline-offset: 2px;
   }
