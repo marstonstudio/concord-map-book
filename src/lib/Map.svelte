@@ -19,6 +19,7 @@
   import Icon from "ol/style/Icon";
 
   import { intersector, bboxesOverlap } from "./helpers/intersector";
+  import { photosWithImages } from "./helpers/photosWithImages.js";
 
   import instanceVariables from "../config/instance.json";
   import { annotationsEnabled } from "../config/features.js";
@@ -134,6 +135,16 @@
       if (scratchPopup.visible) closePopup();
     });
   });
+
+  // Adds the photographs marked `mayBeMissing` to the open popup once their
+  // images have loaded; those without an image are left out.
+  async function addPhotosFound(photos) {
+    const opened = scratchPopup;
+    const found = await photosWithImages(photos);
+    if (scratchPopup !== opened || found.length === 0) return;
+    scratchPopup = { ...opened, photos: [...opened.photos, ...found] };
+    tick().then(panPopupIntoView);
+  }
 
   // Slides the map just enough to show the whole popup when it would be cut off
   // by the edge of the map or sit under the data-layer badge.
@@ -271,15 +282,17 @@
         hitTolerance: 6,
       });
       if (feature) {
+        const photos = feature.get("_photos") || [];
         scratchPopup = {
           visible: true,
           label: feature.get("_label") || "",
           url: feature.get("_targetUrl") || "",
           links: feature.get("_links") || [],
-          photos: feature.get("_photos") || [],
+          photos: photos.filter((p) => !p.mayBeMissing),
         };
         popupOverlay.setPosition(evt.coordinate);
         tick().then(panPopupIntoView);
+        addPhotosFound(photos.filter((p) => p.mayBeMissing));
       } else if (scratchPopup.visible) {
         closePopup();
       }
