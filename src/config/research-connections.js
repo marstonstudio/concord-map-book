@@ -57,6 +57,19 @@ export const dataConnectors = [
                 .map((v) => (typeof v === "string" ? v.trim() : ""))
                 .find((v) => v) || "Unnamed resource",
         targetUrl: (props) => `https://mhc-macris.net/details?mhcid=${props.MHCN}`,
+        // CCD is Concord's folder; not every place there has a photograph.
+        photos: (props) =>
+            props.MHCN?.startsWith("CON.")
+                ? [
+                      {
+                          url: `https://mhc-macris.net/details?mhcid=${props.MHCN}`,
+                          image: `https://mhc-macris.net/Documents/CCD/Photos/${props.MHCN.replace(".", "_")}_thumb.jpg`,
+                          holder: "Massachusetts Historical Commission",
+                          source: "MACRIS",
+                          mayBeMissing: true,
+                      },
+                  ]
+                : [],
     },
     {
         name: "Historic photographs",
