@@ -60,18 +60,35 @@
   ].filter((button) => button.id !== "tour" || toursEnabled);
 
   const coverageData = instanceVariables.coverageDescriptiveList;
+
+  // Optional look of its own for this screen; without it, the Atlascope look
+  const theme = instanceVariables.splashTheme;
 </script>
 
-<section id="splash" class="ui-top-level-layer">
+<section
+  id="splash"
+  class={["ui-top-level-layer", theme && "themed"]}
+  style:--splash-background={theme?.background}
+  style:--splash-text={theme?.text}
+  style:--splash-accent={theme?.accent}
+  style:--splash-link={theme?.link}
+>
   <div id="splash-inner">
-    <div class="p-0 mx-auto w-48 mb-3">
-      <AtlascopeLogo pulse={true} />
-    </div>
+    {#if theme?.logo}
+      <img class="splash-logo" src={theme.logo} alt={instanceVariables.appName ?? "Atlascope"} />
+    {:else}
+      <div class="p-0 mx-auto w-48 mb-3">
+        <AtlascopeLogo pulse={true} />
+      </div>
+    {/if}
+    {#if theme?.heading}
+      <h1 class="text-xl md:text-2xl font-bold mb-3">{theme.heading}</h1>
+    {/if}
     <p class="text-xs md:text-sm mb-2">
       <strong>{instanceVariables.appName ?? `Atlascope ${instanceVariables.name}`}</strong>
       {instanceVariables.tagline}.
     </p>
-    <p class="text-xl font-bold">How do you want to start exploring?</p>
+    <p class="question text-xl font-bold">How do you want to start exploring?</p>
     {#if !appState.layersLoaded}
       <div class="grid place-items-center mt-3">
         <div>
@@ -80,7 +97,7 @@
         <div class="text-gray-500">Loading map data</div>
       </div>
     {/if}
-    <div class="my-5">
+    <div class="my-5 start-buttons">
       <div class="flex justify-center max-w-full flex-wrap">
         {#each buttons as button}
           <LightIconButton
@@ -98,7 +115,7 @@
     <div>
       <p class="font-semibold">
         Currently serving <span
-          class="bg-yellow-900 text-gray-200 text-s font-semibold mx-0.5 px-2.5 py-0.5 rounded"
+          class="layer-count bg-yellow-900 text-gray-200 text-s font-semibold mx-0.5 px-2.5 py-0.5 rounded"
           >{allLayers.layers.length > 0 ? allLayers.layers.length - referenceLayers.length : "..."}</span
         >
         atlas layers of {instanceVariables.geographicCoverage}
@@ -167,5 +184,59 @@
     text-align: center;
     height: 100%;
     overflow-y: auto;
+  }
+
+  .themed#splash {
+    color: var(--splash-text);
+    background-color: var(--splash-background);
+  }
+
+  .themed #splash-inner > :global(*) {
+    max-width: 44rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .themed .splash-logo {
+    display: block;
+    width: min(22rem, 85%);
+    margin: 0.5rem auto 1.75rem;
+  }
+
+  .themed .start-buttons {
+    margin-top: 1rem;
+  }
+
+  .themed .start-buttons :global(button) {
+    background-color: var(--splash-accent);
+    border-color: var(--splash-accent);
+  }
+
+  .themed .start-buttons :global(button),
+  .themed .start-buttons :global(button span) {
+    color: white;
+  }
+
+  .themed .start-buttons :global(button:hover) {
+    background-color: var(--splash-link);
+  }
+
+  .themed .start-buttons :global(button:disabled) {
+    opacity: 0.5;
+  }
+
+  .themed .question {
+    margin-top: 1.5rem;
+  }
+
+  .themed .layer-count {
+    background-color: var(--splash-accent);
+  }
+
+  .themed :global(p > a) {
+    color: var(--splash-link);
+    background-image: none;
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
 </style>
