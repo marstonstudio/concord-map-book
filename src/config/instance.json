@@ -1,6 +1,7 @@
 {
     "baseURL": "https://concordmapbook.org",
     "name": "Concord",
+    "appName": "Concord Map Book",
     "tagline": "is a tool for exploring historic maps of Concord, Massachusetts and how the town has changed over time",
     "geographicCoverage": "Concord, Massachusetts",
     "institutionalShortName": "Independent Concord instance",
@@ -43,7 +44,7 @@
     "volumeExtentsFile": "https://data.concordmapbook.org/extents/concord-volume-extents.topojson",
     "footprintsDissolved": "https://data.concordmapbook.org/extents/extents-dissolved.geojson",
     "geocodeKey": "rBQFWyuY0UFTSppmVEmY",
-    "aboutPage": "https://www.leventhalmap.org/projects/digital-projects/atlascope/",
+    "aboutPage": "",
     "outOfBoundsMessage": {
         "url": "https://www.atlascope.org",
         "text": "Explore other places in Atlascope"
@@ -51,21 +52,21 @@
     "splashPageNoteMessage": null,
     "gaMeasurementId": "",
     "metaTags": {
-        "title": "Atlascope Concord",
+        "title": "Concord Map Book",
         "description": "A map viewer for exploring historic maps of Concord, Massachusetts and how the town has changed over time.",
         "canonical": "https://concordmapbook.org",
         "openGraph": {
             "url": "https://concordmapbook.org",
-            "title": "Atlascope Concord",
+            "title": "Concord Map Book",
             "description": "A map viewer for exploring historic maps of Concord, Massachusetts and how the town has changed over time.",
             "images": [],
-            "site_name": "Atlascope Concord"
+            "site_name": "Concord Map Book"
         },
         "twitter": {
             "handle": "",
             "site": "",
             "cardType": "summary",
-            "title": "Atlascope Concord",
+            "title": "Concord Map Book",
             "description": "A map viewer for exploring historic maps of Concord, Massachusetts and how the town has changed over time.",
             "image": "",
             "imageAlt": ""
