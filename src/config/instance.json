@@ -49,6 +49,14 @@
         "url": "https://www.atlascope.org",
         "text": "Explore other places in Atlascope"
     },
+    "splashTheme": {
+        "logo": "/logo.svg",
+        "heading": "Old maps of Concord, laid over the town of today",
+        "background": "rgba(251, 248, 240, 0.97)",
+        "text": "#2b2118",
+        "accent": "#3c2d1e",
+        "link": "#8a2a1f"
+    },
     "splashPageNoteMessage": null,
     "gaMeasurementId": "",
     "metaTags": {
