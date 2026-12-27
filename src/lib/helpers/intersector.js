@@ -21,7 +21,5 @@ export const bboxesOverlap = (a, b) => {
 }
 
 export const insideChecker = (ll, poly) => {
-    const pt = point(ll);
-    const polygon = multiPolygon(poly.coordinates);
-    return booleanPointInPolygon(pt, polygon);
+    return booleanPointInPolygon(point(ll), poly);
   };
