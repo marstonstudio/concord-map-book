@@ -30,6 +30,10 @@ const CREDIT_LINES = instanceVariables.imageCredit ?? [
   "atlascope.org",
 ];
 
+const FILE_NAME = instanceVariables.appName
+  ? instanceVariables.appName.toLowerCase().replaceAll(" ", "-")
+  : "atlascope-map";
+
 // Composites every canvas inside #map-div onto one canvas as they stand right
 // now, preserving each layer's opacity and transform. The output is the map's
 // CSS size times scale; layer canvases are mapped into it through their CSS
@@ -270,7 +274,7 @@ export async function exportMapImage(map, { scale = 1, credit = false } = {}) {
   const link = document.createElement("a");
   link.href = objectUrl;
   link.download =
-    scale === 1 ? "atlascope-map.png" : `atlascope-map@${scale}x.png`;
+    scale === 1 ? `${FILE_NAME}.png` : `${FILE_NAME}@${scale}x.png`;
   link.click();
   // Revoking in the same tick can cancel the download in Safari.
   setTimeout(() => URL.revokeObjectURL(objectUrl), BLOB_URL_LIFETIME_MS);

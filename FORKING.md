@@ -12,6 +12,7 @@ Every instance-specific value lives here.
 |---|---|
 | `baseURL` | Absolute URL of the deployed instance (used in share/tour links) |
 | `name` | City name, shown in titles ("Atlascope {name}") |
+| `appName` | Name shown instead of "Atlascope {name}" in the page title, splash screen, share texts and saved-image file name, and as text in place of the Atlascope logo. Absent = Atlascope |
 | `tagline` | Sentence fragment after the app name on the splash screen |
 | `geographicCoverage` | Phrase describing the covered region on the splash screen |
 | `institutionalShortName` | Institution name in the page title |
@@ -33,7 +34,7 @@ Every instance-specific value lives here.
 | `volumeExtentsFile` | URL of the layer-extents TopoJSON (see §4) |
 | `footprintsDissolved` | URL of a dissolved-coverage GeoJSON; its bbox constrains MapTiler geocoding queries and its polygon filters the results |
 | `geocodeKey` | MapTiler API key |
-| `aboutPage` | External "About & Credits" URL |
+| `aboutPage` | External "About & Credits" URL; empty = button hidden |
 | `outOfBoundsMessage` | `{url, text}` banner link when no layers cover the viewport |
 | `splashPageNoteMessage` | `{url, text}` note link at the bottom of the splash; optional |
 | `gaMeasurementId` | Google Analytics 4 id; omit to disable analytics entirely |

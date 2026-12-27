@@ -68,7 +68,7 @@
       <AtlascopeLogo pulse={true} />
     </div>
     <p class="text-xs md:text-sm mb-2">
-      <strong>Atlascope {instanceVariables.name}</strong>
+      <strong>{instanceVariables.appName ?? `Atlascope ${instanceVariables.name}`}</strong>
       {instanceVariables.tagline}.
     </p>
     <p class="text-xl font-bold">How do you want to start exploring?</p>
@@ -125,16 +125,18 @@
         <SvelteMarkdown source={instanceVariables.institutionalCredit} />
       </p>
     </div>
-    <div class="my-3">
-      <LightIconButton
-        icon={faQuestionCircle}
-        label="About & Credits"
-        size="sm"
-        onclick={() => {
-          window.open(instanceVariables.aboutPage);
-        }}
-      />
-    </div>
+    {#if instanceVariables.aboutPage}
+      <div class="my-3">
+        <LightIconButton
+          icon={faQuestionCircle}
+          label="About & Credits"
+          size="sm"
+          onclick={() => {
+            window.open(instanceVariables.aboutPage);
+          }}
+        />
+      </div>
+    {/if}
     {#if instanceVariables.splashPageNoteMessage}
       <div class="mt-2">
         <p>

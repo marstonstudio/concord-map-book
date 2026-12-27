@@ -3,6 +3,7 @@
 import {cubicInOut} from "svelte/easing";
 import {Tween} from 'svelte/motion';
 import { onMount } from "svelte";
+import instanceVariables from "../../config/instance.json";
 
 const smallR = 3.4;
 const largeR = 4.9;
@@ -24,6 +25,11 @@ onMount(()=>{
 </script>
 
 <div class="atlascope-logo-holder mx-auto">
+    {#if instanceVariables.appName}
+      <div class={["text-center font-bold leading-tight", pulse ? "text-xl whitespace-nowrap" : "text-sm text-balance"]}>
+        {instanceVariables.appName}
+      </div>
+    {:else}
     <svg id="atlascope-logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 83.54 15.25">
 
         <path class="cls-2" d="M2.56,11.99H0L2.88,3.26h3.24l2.88,8.73h-2.56l-1.91-6.32h-.07l-1.91,6.32Zm-.48-3.44H6.89v1.77H2.08v-1.77Z"/>
@@ -39,6 +45,7 @@ onMount(()=>{
           <circle class="cls-1" cx="61.67" cy="7.62" r={r.current}/>
         </g>
       </svg>
+    {/if}
 </div>
 
 <style>
