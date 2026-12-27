@@ -11,6 +11,9 @@
 
   import { appURL, shareViewURL } from "../helpers/shareURLs.js";
   import { hasCustomLayer } from "../map/layerSwitching.js";
+  import instanceVariables from "../../config/instance.json";
+
+  const appName = instanceVariables.appName ?? "Atlascope";
 
   let viewPreferred = $state(true);
   let viewDisabled = $derived(hasCustomLayer());
@@ -28,7 +31,7 @@
     urlField.setSelectionRange(0, 99999);
     let messageSuffix = showView
       ? "This link will take someone to the exact view you're looking at now."
-      : "This link will take someone to the Atlascope app landing page.";
+      : `This link will take someone to the ${appName} app landing page.`;
     navigator.clipboard
       .writeText(urlField.value)
       .then(() => {
@@ -105,7 +108,7 @@
           label="Share app"
           icon={faMobileAlt}
           onclick={() => {
-            navigator.share({ title: "Atlascope", url: shareURLs.app });
+            navigator.share({ title: appName, url: shareURLs.app });
           }}
         />
         {#if !viewDisabled}
@@ -113,7 +116,7 @@
             label="Share view"
             icon={faStreetView}
             onclick={() => {
-              navigator.share({ title: "Atlascope", url: shareURLs.view });
+              navigator.share({ title: appName, url: shareURLs.view });
             }}
           />
         {/if}

@@ -67,7 +67,8 @@
 
 <svelte:head>
   <title
-    >Atlascope {instanceVariables.name} · {instanceVariables.institutionalShortName}</title
+    >{instanceVariables.appName ??
+      `Atlascope ${instanceVariables.name} · ${instanceVariables.institutionalShortName}`}</title
   >
 </svelte:head>
 

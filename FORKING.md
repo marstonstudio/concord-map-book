@@ -12,6 +12,7 @@ Every instance-specific value lives here.
 |---|---|
 | `baseURL` | Absolute URL of the deployed instance (used in share/tour links) |
 | `name` | City name, shown in titles ("Atlascope {name}") |
+| `appName` | Name shown instead of "Atlascope {name}" in the page title, splash screen, share texts and saved-image file name, and as text in place of the Atlascope logo. Absent = Atlascope |
 | `tagline` | Sentence fragment after the app name on the splash screen |
 | `geographicCoverage` | Phrase describing the covered region on the splash screen |
 | `institutionalShortName` | Institution name in the page title |
