@@ -5,6 +5,7 @@
   import LoadingSpinner from "../ui/LoadingSpinner.svelte";
   import { downloadMapImage } from "../map/mapActions.js";
   import { hasCustomLayer } from "../map/layerSwitching.js";
+  import { trackEvent } from "../helpers/trackEvent.js";
 
   let highRes = $state(false);
   let busy = $state(false);
@@ -18,6 +19,7 @@
       return;
     }
     busy = true;
+    trackEvent("feature_used", { feature_name: "save_image" });
 
     downloadMapImage({ scale: highRes ? 2 : 1, credit: true })
       .catch((error) => {

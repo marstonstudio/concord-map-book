@@ -17,7 +17,8 @@
     },
     "features": {
         "annotations": true,
-        "tours": true
+        "tours": true,
+        "usageEvents": false
     },
     "contactEmail": "frontdesk@leventhalmap.org",
     "map": {

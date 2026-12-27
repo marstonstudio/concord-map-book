@@ -19,6 +19,7 @@ Every instance-specific value lives here.
 | `defaultStartLocation` | `name` (button label), `center`, `zoom`, `overlayLayerId`, `baseLayerId` for the "Start at …" button |
 | `features.annotations` | Enables the user-annotation feature (Supabase-backed). Absent = off. |
 | `features.tours` | Enables guided tours (Supabase-backed). Absent = off. |
+| `features.usageEvents` | Sends Google Analytics events for the maps opened and features used, and leaves the `#…` part out of the page address. Needs `gaMeasurementId`; register the event parameters as custom dimensions to report on them. Absent = off. |
 | `contactEmail` | "Get in touch" mailto in the tour list; block hidden when unset |
 | `map.minZoom` | Minimum map zoom |
 | `map.fallbackBaseLayerId` | Base layer swapped in when the current base falls below 40% viewport coverage |
