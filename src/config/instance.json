@@ -5,7 +5,7 @@
     "tagline": "is a tool for exploring historic maps of Concord, Massachusetts and how the town has changed over time",
     "geographicCoverage": "Concord, Massachusetts",
     "institutionalShortName": "Independent Concord instance",
-    "institutionalCredit": "An independent project by Jonathan Marston, built with [Atlascope](https://www.atlascope.org) from the [Leventhal Map & Education Center](https://www.leventhalmap.org) at the Boston Public Library. Sanborn maps: Library of Congress, Geography and Map Division, Sanborn Maps Collection. Basemap, aerial imagery and historic inventory: Bureau of Geographic Information (MassGIS), Commonwealth of Massachusetts, Executive Office of Technology and Security Services. Georeferenced with [Allmaps](https://allmaps.org).",
+    "institutionalCredit": "An independent project by [Jonathan Marston](https://github.com/marstonstudio), built with [Atlascope](https://www.atlascope.org) from the [Leventhal Map & Education Center](https://www.leventhalmap.org) at the Boston Public Library. Sanborn maps: Library of Congress, Geography and Map Division, Sanborn Maps Collection. Basemap, aerial imagery and historic inventory: Bureau of Geographic Information (MassGIS), Commonwealth of Massachusetts, Executive Office of Technology and Security Services. Georeferenced with [Allmaps](https://allmaps.org).",
     "imageCredit": [
         "concordmapbook.org",
         "Modern map and imagery: MassGIS",
@@ -51,7 +51,7 @@
     },
     "splashTheme": {
         "logo": "/logo.svg",
-        "heading": "Old maps of Concord, laid over the town of today",
+        "heading": "Historical maps of Concord, laid over the town of today",
         "background": "rgba(251, 248, 240, 0.97)",
         "text": "#2b2118",
         "accent": "#3c2d1e",
