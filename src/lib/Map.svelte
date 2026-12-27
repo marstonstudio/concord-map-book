@@ -25,7 +25,11 @@
   import { registerMap, unregisterMap } from "./map/mapActions.js";
   import { createLayerSwitcher, pickBestOverlayLayer } from "./map/layerSwitching.js";
   import { createViewModeHandlers } from "./map/viewModeRendering.js";
-  import { getFocusArea, loadFocusArea } from "./map/focusArea.js";
+  import {
+    createSurroundHandlers,
+    getFocusArea,
+    loadFocusArea,
+  } from "./map/focusArea.js";
   import { exportMapImage } from "./map/exportImage.js";
 
   // Fundraising campaign UI, switched by src/config/fundraiser.json. The flag is
@@ -260,9 +264,17 @@
       dragAdjuster,
     });
     olLayers.overlay.on("prerender", viewModeHandlers.prerender);
+    // Registered before the view mode's postrender, which lifts its clip
+    for (const slot of ["base", "overlay"]) {
+      const surround = createSurroundHandlers(slot);
+      olLayers[slot].on("prerender", surround.prerender);
+      olLayers[slot].on("postrender", surround.postrender);
+    }
     olLayers.overlay.on("postrender", viewModeHandlers.postrender);
     loadFocusArea().then((loaded) => {
-      if (loaded) mapMoved();
+      if (!loaded) return;
+      map.render();
+      mapMoved();
     });
 
     map.on("moveend", mapMoved);

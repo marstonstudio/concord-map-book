@@ -1,4 +1,5 @@
 import { mapState } from "../state.svelte.js";
+import { clipToFocusArea } from "./focusArea.js";
 
 // Builds the prerender/postrender handlers that clip the overlay layer's
 // canvas for the spyglass, swipe, and opacity view modes. The getters are
@@ -33,7 +34,7 @@ export function createViewModeHandlers({
       ctx.save();
       const baseTransform = ctx.getTransform();
       ctx.setTransform(screenToCanvas);
-      ctx.beginPath();
+      const shape = new Path2D();
 
       ctx.lineWidth = 3;
       ctx.strokeStyle = "rgba(0,0,0,0.5)";
@@ -44,10 +45,10 @@ export function createViewModeHandlers({
 
       if (mapState.viewMode === "swipe-y") {
         const y = dragXY[1] + dragAdjuster;
-        ctx.rect(-BIG, -BIG, 2 * BIG, y + BIG); // everything above the handle
+        shape.rect(-BIG, -BIG, 2 * BIG, y + BIG); // everything above the handle
       } else if (mapState.viewMode === "swipe-x") {
         const x = dragXY[0] + dragAdjuster;
-        ctx.rect(-BIG, -BIG, x + BIG, 2 * BIG); // everything left of the handle
+        shape.rect(-BIG, -BIG, x + BIG, 2 * BIG); // everything left of the handle
       } else if (mapState.viewMode === "glass") {
         const cx = window.innerWidth / 2;
         const cy = window.innerHeight / 2;
@@ -55,12 +56,15 @@ export function createViewModeHandlers({
           dragXY[0] + dragAdjuster - cx,
           dragXY[1] + dragAdjuster - cy,
         );
-        ctx.arc(cx, cy, radius, 0, 2 * Math.PI);
+        shape.arc(cx, cy, radius, 0, 2 * Math.PI);
       } else ctx.fillStyle = "rgba(10,10,10,0.85)";
 
-      ctx.fill();
-      ctx.stroke();
-      ctx.clip();
+      ctx.save();
+      clipToFocusArea(ctx, event.frameState.coordinateToPixelTransform);
+      ctx.fill(shape);
+      ctx.restore();
+      ctx.stroke(shape);
+      ctx.clip(shape);
 
       // The clip is baked into canvas (device) space by clip(), so restore the
       // context transform for OpenLayers' own drawing of the layer.
