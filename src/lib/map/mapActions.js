@@ -4,7 +4,7 @@ import Point from "ol/geom/Point";
 import GeoJSON from "ol/format/GeoJSON";
 
 import { mapState } from "../state.svelte.js";
-import { loadAllmapsLayer } from "./layerSwitching.js";
+import { getLayerDataById, loadAllmapsLayer } from "./layerSwitching.js";
 import {
   exportMapImage,
   storeMapImage,
@@ -143,12 +143,15 @@ export async function loadScratchData(connector, bbox) {
   // returns, and disable its buttons until it does.
   activeConnector = connector;
   mapState.activeDataConnectorName = connector.name;
+  mapState.scratchLayerId = connector.layerId ?? null;
   mapState.scratchLoading = true;
   mapState.scratchReloadAvailable = false;
 
   try {
     const res = await fetch(connector.queryUrl(bbox));
     const json = await res.json();
+    // Cleared or replaced while this request was in flight
+    if (activeConnector !== connector) return 0;
     const features = new GeoJSON()
       .readFeatures(json, {
         dataProjection: "EPSG:4326",
@@ -163,6 +166,7 @@ export async function loadScratchData(connector, bbox) {
       const label = (typeof rawLabel === "string" ? rawLabel : "").trim();
       f.set("_label", label || "Unnamed resource");
       f.set("_targetUrl", connector.targetUrl(props));
+      f.set("_links", connector.links?.(props));
     });
 
     scratchSource.clear();
@@ -171,7 +175,40 @@ export async function loadScratchData(connector, bbox) {
 
     return features.length;
   } finally {
-    mapState.scratchLoading = false;
+    if (activeConnector === connector) mapState.scratchLoading = false;
+  }
+}
+
+// A layer can bring its own points: `properties.points` in its metadata gives
+// their name and the URL of a GeoJSON file. Returns them as a dataConnector for
+// the first of the given layers that has any.
+export function layerPointsConnector(layerIds) {
+  const layer = layerIds.map(getLayerDataById).find((l) => l?.properties.points);
+  if (!layer) return null;
+  const { name, url } = layer.properties.points;
+  return {
+    name,
+    layerId: layer.properties.identifier,
+    queryUrl: () => url,
+    label: (props) => props.title,
+    targetUrl: (props) => props.url,
+    links: (props) => props.links,
+  };
+}
+
+// Shows the points of the current layers and clears those of a layer that is no
+// longer current. Data the user loaded is left alone.
+export async function syncLayerPoints(layerIds) {
+  const connector = layerPointsConnector(layerIds);
+  if (mapState.scratchLayerId && mapState.scratchLayerId !== connector?.layerId) {
+    clearScratchData();
+  }
+  if (!connector || mapState.activeDataConnectorName) return;
+  try {
+    await loadScratchData(connector, []);
+  } catch (error) {
+    console.error("Could not load the layer's points:", error);
+    if (activeConnector === connector) clearScratchData();
   }
 }
 
@@ -189,6 +226,7 @@ export function clearScratchData() {
   registered?.scratchSource.clear();
   activeConnector = null;
   mapState.activeDataConnectorName = null;
+  mapState.scratchLayerId = null;
   mapState.scratchLoading = false;
   mapState.scratchPointCount = 0;
   mapState.scratchReloadAvailable = false;
