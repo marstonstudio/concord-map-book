@@ -44,6 +44,9 @@ export const mapState = $state({
     // Name of the dataConnector currently loading or loaded onto the scratch
     // layer (null when none). Drives the persistent on-map badge.
     activeDataConnectorName: null,
+    // Id of the layer whose own points are on the scratch layer (null when the
+    // points come from a dataConnector the user picked).
+    scratchLayerId: null,
     // True while a dataConnector query is in flight; the badge shows a spinner
     // and disables its buttons until the request returns.
     scratchLoading: false,

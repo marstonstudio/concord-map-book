@@ -13,6 +13,7 @@
 
 {#if mapState.activeDataConnectorName}
   <div
+    id="data-layer-badge"
     class="absolute top-10 left-1/2 -translate-x-1/2 z-20 bg-white/95 text-indigo-900 py-2 px-4 rounded-lg shadow-lg flex flex-col md:flex-row items-center gap-3"
   >
     {#if mapState.scratchLoading}
@@ -44,7 +45,9 @@
       <span class="font-semibold text-sm">
         {mapState.scratchPointCount} point{mapState.scratchPointCount === 1
           ? ""
-          : "s"} displayed from {mapState.activeDataConnectorName}
+          : "s"} displayed from <span class="whitespace-pre-line"
+          >{mapState.activeDataConnectorName}</span
+        >
       </span>
     {/if}
 
@@ -53,6 +56,7 @@
       disabled={mapState.scratchLoading}
       onclick={() => clearScratchData()}>Clear data</button
     >
+    {#if !mapState.scratchLayerId}
     <button
       class="rounded px-3 py-1 text-sm font-semibold {reloadEnabled
         ? 'bg-indigo-500 text-white hover:bg-indigo-600 cursor-pointer'
@@ -61,6 +65,7 @@
       onclick={() => reloadScratchData(mapState.extent)}
       >Reload data for this area</button
     >
+    {/if}
   </div>
 {/if}
 

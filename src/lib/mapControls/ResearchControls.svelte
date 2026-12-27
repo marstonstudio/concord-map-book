@@ -7,7 +7,7 @@
     faMagnifyingGlassArrowRight,
   } from "@fortawesome/free-solid-svg-icons";
   import { mapState } from "../state.svelte.js";
-  import { loadScratchData } from "../map/mapActions.js";
+  import { layerPointsConnector, loadScratchData } from "../map/mapActions.js";
   import {
     searchConnectors,
     dataConnectors,
@@ -20,6 +20,15 @@
   const toggleMenu = (id) => {
     openMenu = openMenu === id ? null : id;
   };
+
+  // The current layers' own points come first, so they can be loaded again
+  // after being cleared
+  let dataItems = $derived(
+    [
+      layerPointsConnector([mapState.layers.overlay.id, mapState.layers.base.id]),
+      ...dataConnectors,
+    ].filter(Boolean),
+  );
 
   // Opens the external web app for a search connector, using the map extent
   // (bbox) or center (centerpoint) depending on the connector's queryType.
@@ -70,10 +79,10 @@
       />
     {/if}
 
-    {#if dataConnectors.length > 0}
+    {#if dataItems.length > 0}
       <ResearchDropupMenu
         triggerLabel="Load data from …"
-        items={dataConnectors}
+        items={dataItems}
         onSelect={runLoad}
         icon={faMagnifyingGlassArrowRight}
         open={openMenu === "data"}

@@ -1,5 +1,5 @@
 <script>
-  import { onMount } from "svelte";
+  import { onMount, tick, untrack } from "svelte";
 
   import AtlascopeLogo from "./ui/AtlascopeLogo.svelte";
   import MapControls from "./mapControls/ControlPanel.svelte";
@@ -22,7 +22,7 @@
   import instanceVariables from "../config/instance.json";
   import { annotationsEnabled } from "../config/features.js";
   import { mapState, appState, allLayers } from "./state.svelte.js";
-  import { registerMap, unregisterMap } from "./map/mapActions.js";
+  import { registerMap, syncLayerPoints, unregisterMap } from "./map/mapActions.js";
   import { createLayerSwitcher, pickBestOverlayLayer } from "./map/layerSwitching.js";
   import { createViewModeHandlers } from "./map/viewModeRendering.js";
   import { exportMapImage } from "./map/exportImage.js";
@@ -117,15 +117,51 @@
   // an ol/Overlay; `scratchPopup` drives its reactive content.
   let popupEl;
   let popupOverlay;
-  let scratchPopup = $state({ visible: false, label: "", url: "" });
+  let scratchPopup = $state({ visible: false, label: "", url: "", links: [] });
 
-  // Dismiss a lingering point popup when the scratch layer is cleared — its
-  // feature no longer exists on the map.
+  // Dismiss a lingering point popup when the scratch layer is cleared or
+  // replaced — its feature no longer exists on the map.
   $effect(() => {
-    if (!mapState.activeDataConnectorName && scratchPopup.visible) {
-      scratchPopup = { visible: false, label: "", url: "" };
-      popupOverlay?.setPosition(undefined);
-    }
+    mapState.activeDataConnectorName;
+    untrack(() => {
+      if (scratchPopup.visible) {
+        scratchPopup = { visible: false, label: "", url: "", links: [] };
+        popupOverlay?.setPosition(undefined);
+      }
+    });
+  });
+
+  // Slides the map just enough to show the whole popup when it would be cut off
+  // by the edge of the map or sit under the data-layer badge.
+  function panPopupIntoView() {
+    const margin = 10;
+    const popup = popupEl.getBoundingClientRect();
+    const frame = map.getTargetElement().getBoundingClientRect();
+    const badge = document
+      .getElementById("data-layer-badge")
+      ?.getBoundingClientRect();
+
+    const dx =
+      Math.max(0, frame.left + margin - popup.left) -
+      Math.max(0, popup.right - (frame.right - margin));
+    const underBadge =
+      badge && popup.left + dx < badge.right && popup.right + dx > badge.left;
+    const top = (underBadge ? badge.bottom : frame.top) + margin;
+    const dy = Math.max(0, top - popup.top);
+    if (!dx && !dy) return;
+
+    const [x, y] = map.getPixelFromCoordinate(view.getCenter());
+    view.animate({
+      center: map.getCoordinateFromPixel([x - dx, y - dy]),
+      duration: 250,
+    });
+  }
+
+  // Points that belong to a layer come and go with it
+  $effect(() => {
+    if (!mapState.mounted) return;
+    const layerIds = [mapState.layers.overlay.id, mapState.layers.base.id];
+    untrack(() => syncLayerPoints(layerIds));
   });
 
   // Debounce timer for mapMoved function
@@ -235,10 +271,12 @@
           visible: true,
           label: feature.get("_label") || "",
           url: feature.get("_targetUrl") || "",
+          links: feature.get("_links") || [],
         };
         popupOverlay.setPosition(evt.coordinate);
+        tick().then(panPopupIntoView);
       } else if (scratchPopup.visible) {
-        scratchPopup = { visible: false, label: "", url: "" };
+        scratchPopup = { visible: false, label: "", url: "", links: [] };
         popupOverlay.setPosition(undefined);
       }
     });
@@ -329,7 +367,7 @@
         class="scratch-popup-close"
         aria-label="Close"
         onclick={() => {
-          scratchPopup = { visible: false, label: "", url: "" };
+          scratchPopup = { visible: false, label: "", url: "", links: [] };
           popupOverlay.setPosition(undefined);
         }}>×</button
       >
@@ -343,6 +381,14 @@
       {:else}
         <span class="font-semibold text-gray-900">{scratchPopup.label}</span>
       {/if}
+      {#each scratchPopup.links as link}
+        <a
+          href={link.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="block mt-1 text-blue-700 hover:underline">{link.label}</a
+        >
+      {/each}
     {/if}
   </div>
 
