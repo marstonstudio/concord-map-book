@@ -1,0 +1,77 @@
+<script>
+  // The photographs of one map point, shown one at a time in its popup. Each
+  // opens its own page at the library that holds it.
+  let { photos } = $props();
+
+  let index = $state(0);
+  let failedUrls = $state([]);
+  let photo = $derived(photos[index]);
+  let showsImage = $derived(photo.image && !failedUrls.includes(photo.image));
+
+  const step = (by) => {
+    index = (index + by + photos.length) % photos.length;
+  };
+</script>
+
+<div class="mt-2 -mr-3.5 w-60">
+  <a
+    href={photo.url}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="group block"
+  >
+    <span
+      class="flex h-44 items-center justify-center rounded bg-gray-100 overflow-hidden"
+    >
+      {#if showsImage}
+        {#key photo.image}
+          <img
+            src={photo.image}
+            alt={photo.title}
+            class="max-h-full max-w-full"
+            onerror={() => failedUrls.push(photo.image)}
+          />
+        {/key}
+      {:else}
+        <span class="px-4 text-center text-gray-600"
+          >See this photograph at {photo.source}</span
+        >
+      {/if}
+    </span>
+    <span
+      class="mt-2 line-clamp-3 font-semibold text-blue-700 group-hover:underline"
+      title={photo.title}>{photo.title}</span
+    >
+  </a>
+
+  <p class="mt-1 text-xs text-gray-700">
+    {[photo.creator, photo.date].filter(Boolean).join(", ")}
+  </p>
+  <p class="mt-1 text-xs text-gray-600">
+    {[photo.holder, photo.source].filter(Boolean).join(", via ")}
+    {#if photo.license}
+      · <a
+        href={photo.licenseUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="underline">{photo.license}</a
+      >
+    {/if}
+  </p>
+
+  {#if photos.length > 1}
+    <div class="mt-2 flex items-center justify-between text-gray-800">
+      <button
+        class="px-3 py-1 rounded bg-gray-100 hover:bg-gray-200 cursor-pointer"
+        aria-label="Previous photograph"
+        onclick={() => step(-1)}>‹</button
+      >
+      <span class="text-xs" aria-live="polite">{index + 1} of {photos.length}</span>
+      <button
+        class="px-3 py-1 rounded bg-gray-100 hover:bg-gray-200 cursor-pointer"
+        aria-label="Next photograph"
+        onclick={() => step(1)}>›</button
+      >
+    </div>
+  {/if}
+</div>

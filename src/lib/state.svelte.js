@@ -47,6 +47,8 @@ export const mapState = $state({
     // Id of the layer whose own points are on the scratch layer (null when the
     // points come from a dataConnector the user picked).
     scratchLayerId: null,
+    // Whether the data differs by area, so it can be loaded again for a new one
+    scratchReloadable: true,
     // True while a dataConnector query is in flight; the badge shows a spinner
     // and disables its buttons until the request returns.
     scratchLoading: false,

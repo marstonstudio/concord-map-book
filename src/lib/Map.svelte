@@ -4,6 +4,7 @@
   import AtlascopeLogo from "./ui/AtlascopeLogo.svelte";
   import MapControls from "./mapControls/ControlPanel.svelte";
   import GeolocationModal from "./modals/GeolocationModal.svelte";
+  import PointPhotos from "./map/PointPhotos.svelte";
   import DragHandle from "./map/DragHandle.svelte";
 
   import "ol/ol.css";
@@ -117,17 +118,20 @@
   // an ol/Overlay; `scratchPopup` drives its reactive content.
   let popupEl;
   let popupOverlay;
-  let scratchPopup = $state({ visible: false, label: "", url: "", links: [] });
+  const noPopup = { visible: false, label: "", url: "", links: [], photos: [] };
+  let scratchPopup = $state(noPopup);
+
+  function closePopup() {
+    scratchPopup = noPopup;
+    popupOverlay?.setPosition(undefined);
+  }
 
   // Dismiss a lingering point popup when the scratch layer is cleared or
   // replaced — its feature no longer exists on the map.
   $effect(() => {
     mapState.activeDataConnectorName;
     untrack(() => {
-      if (scratchPopup.visible) {
-        scratchPopup = { visible: false, label: "", url: "", links: [] };
-        popupOverlay?.setPosition(undefined);
-      }
+      if (scratchPopup.visible) closePopup();
     });
   });
 
@@ -272,12 +276,12 @@
           label: feature.get("_label") || "",
           url: feature.get("_targetUrl") || "",
           links: feature.get("_links") || [],
+          photos: feature.get("_photos") || [],
         };
         popupOverlay.setPosition(evt.coordinate);
         tick().then(panPopupIntoView);
       } else if (scratchPopup.visible) {
-        scratchPopup = { visible: false, label: "", url: "", links: [] };
-        popupOverlay.setPosition(undefined);
+        closePopup();
       }
     });
 
@@ -361,15 +365,13 @@
   <div
     bind:this={popupEl}
     class="scratch-popup {scratchPopup.visible ? '' : 'hidden'}"
+    class:with-photos={scratchPopup.photos.length > 0}
   >
     {#if scratchPopup.visible}
       <button
         class="scratch-popup-close"
         aria-label="Close"
-        onclick={() => {
-          scratchPopup = { visible: false, label: "", url: "", links: [] };
-          popupOverlay.setPosition(undefined);
-        }}>×</button
+        onclick={closePopup}>×</button
       >
       {#if scratchPopup.url}
         <a
@@ -389,6 +391,11 @@
           class="block mt-1 text-blue-700 hover:underline">{link.label}</a
         >
       {/each}
+      {#if scratchPopup.photos.length > 0}
+        {#key scratchPopup}
+          <PointPhotos photos={scratchPopup.photos} />
+        {/key}
+      {/if}
     {/if}
   </div>
 
@@ -463,6 +470,10 @@
     max-width: 240px;
     font-size: 0.875rem;
     line-height: 1.2;
+  }
+
+  .scratch-popup.with-photos {
+    max-width: 264px;
   }
 
   .scratch-popup::after {
