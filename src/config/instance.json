@@ -30,6 +30,11 @@
     "map": {
         "minZoom": 13,
         "minLayerCoverageToList": 0,
+        "focusArea": {
+            "boundaryFile": "/town-boundary.geojson",
+            "surroundTint": "#aa815c",
+            "surroundOpacity": 0.65
+        },
         "lockLayersByDefault": true,
         "startButtonZoom": 16.5,
         "placeZoom": 17,

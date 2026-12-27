@@ -17,7 +17,7 @@
   import { Fill, Stroke, Style, Circle } from "ol/style";
   import Icon from "ol/style/Icon";
 
-  import { intersector, bboxesOverlap } from "./helpers/intersector";
+  import { intersector, bboxesOverlap, coverageArea } from "./helpers/intersector";
 
   import instanceVariables from "../config/instance.json";
   import { annotationsEnabled } from "../config/features.js";
@@ -25,6 +25,11 @@
   import { registerMap, syncLayerPoints, unregisterMap } from "./map/mapActions.js";
   import { createLayerSwitcher, pickBestOverlayLayer } from "./map/layerSwitching.js";
   import { createViewModeHandlers } from "./map/viewModeRendering.js";
+  import {
+    createSurroundHandlers,
+    getFocusArea,
+    loadFocusArea,
+  } from "./map/focusArea.js";
   import { exportMapImage } from "./map/exportImage.js";
 
   // Fundraising campaign UI, switched by src/config/fundraiser.json. The flag is
@@ -197,10 +202,14 @@
         mapState.scratchReloadAvailable = true;
       }
 
+      const measuredArea = coverageArea(extent, getFocusArea());
       const visibility = {};
       allLayers.layers.forEach((lyr) => {
         if (lyr.properties.globalExtent) {
           visibility[lyr.properties.identifier] = 1.0;
+        } else if (!measuredArea) {
+          // none of the focus area is in view, so there is nothing to measure
+          visibility[lyr.properties.identifier] = null;
         } else if (lyr.bbox && !bboxesOverlap(lyr.bbox, extent)) {
           // bounding boxes don't even touch — skip the expensive
           // polygon intersection entirely
@@ -208,7 +217,7 @@
         } else {
           visibility[lyr.properties.identifier] = intersector(
             lyr.geometry,
-            extent,
+            measuredArea,
           );
         }
       });
@@ -293,7 +302,18 @@
       dragAdjuster,
     });
     olLayers.overlay.on("prerender", viewModeHandlers.prerender);
+    // Registered before the view mode's postrender, which lifts its clip
+    for (const slot of ["base", "overlay"]) {
+      const surround = createSurroundHandlers(slot);
+      olLayers[slot].on("prerender", surround.prerender);
+      olLayers[slot].on("postrender", surround.postrender);
+    }
     olLayers.overlay.on("postrender", viewModeHandlers.postrender);
+    loadFocusArea().then((loaded) => {
+      if (!loaded) return;
+      map.render();
+      mapMoved();
+    });
 
     map.on("moveend", mapMoved);
 

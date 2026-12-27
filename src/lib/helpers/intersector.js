@@ -4,13 +4,19 @@ import area from "@turf/area";
 import { featureCollection, multiPolygon, point } from "@turf/helpers";
 import booleanPointInPolygon from '@turf/boolean-point-in-polygon';
 
-export const intersector = (footprint, extent) => {
+// The part of the viewport that coverage is measured against: all of it, or
+// what it shows of the focus area (null when that is out of view)
+export const coverageArea = (extent, focusArea) => {
     const extentPolygon = bboxPolygon(extent);
-    const intersection = intersect(featureCollection([multiPolygon(footprint.coordinates), extentPolygon]));
+    return focusArea ? intersect(featureCollection([focusArea, extentPolygon])) : extentPolygon;
+}
+
+export const intersector = (footprint, measuredArea) => {
+    const intersection = intersect(featureCollection([multiPolygon(footprint.coordinates), measuredArea]));
     if(intersection == null) {
         return 0;
     } else {
-        return area(intersection)/area(extentPolygon);
+        return area(intersection)/area(measuredArea);
     }
 }
 

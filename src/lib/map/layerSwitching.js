@@ -104,7 +104,7 @@ export function pickBestOverlayLayer(visibility) {
   if (mapState.lockLayers) return null;
 
   const overlayVisible = visibility[mapState.layers.overlay.id];
-  if (!(overlayVisible < 0.4)) return null;
+  if (overlayVisible === null || !(overlayVisible < 0.4)) return null;
 
   // Single pass over the layers: note whether anything beats the current
   // overlay by the 0.2 margin, and track the most-visible atlas layer.

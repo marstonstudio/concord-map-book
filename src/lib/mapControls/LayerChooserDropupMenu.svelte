@@ -36,7 +36,8 @@
     allLayers.layers
       .toSorted((a, b) => a.properties.year - b.properties.year)
       .forEach((d) => {
-        const pct = allLayers.visibility[d.properties.identifier] ?? 0;
+        // null when coverage can't be measured in this view
+        const pct = allLayers.visibility[d.properties.identifier];
         if (isLayerListed(d)) {
           c.push({
             id: d.properties.identifier,
@@ -58,6 +59,7 @@
         title: "Allmaps",
         subtitle: "Load annotation ...",
         custom: true,
+        pct: null,
       });
     }
 
@@ -107,10 +109,12 @@
           <div class="ml-1 block truncate text-gray-900 text-lg"
             >{currentLayer.title}</div
           >
-          <div
-            class="ml-2 text-xs bg-slate-300 text-white rounded font-semibold py-1 px-1 flex items-center"
-            >{Math.round(currentLayer.pct * 100)}% <span class="hidden md:block ml-1">coverage</span></div
-          >
+          {#if currentLayer.pct !== null}
+            <div
+              class="ml-2 text-xs bg-slate-300 text-white rounded font-semibold py-1 px-1 flex items-center"
+              >{Math.round((currentLayer.pct ?? 0) * 100)}% <span class="hidden md:block ml-1">coverage</span></div
+            >
+          {/if}
           {:else}
           <div class="font-bold text-amber-600 text-lg ml-1 mr-2 block"
             >No layer</div
@@ -157,10 +161,10 @@
               <span class="font-bold text-lg ml-1 mr-2 block"
                 >{choice.title}</span
               ><span class="text-sm">{choice.subtitle}</span>
-              {#if !choice.custom}
+              {#if choice.pct !== null}
                 <span
                   class="ml-2 text-xs bg-slate-300 text-white rounded font-semibold py-1 px-1"
-                  >{Math.round(choice.pct * 100)}%</span
+                  >{Math.round((choice.pct ?? 0) * 100)}%</span
                 >
               {/if}
             {/if}
