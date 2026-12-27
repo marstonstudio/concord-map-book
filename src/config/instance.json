@@ -44,7 +44,7 @@
     "volumeExtentsFile": "https://data.concordmapbook.org/extents/concord-volume-extents.topojson",
     "footprintsDissolved": "https://data.concordmapbook.org/extents/extents-dissolved.geojson",
     "geocodeKey": "rBQFWyuY0UFTSppmVEmY",
-    "aboutPage": "",
+    "aboutPage": "/about.html",
     "outOfBoundsMessage": {
         "url": "https://www.atlascope.org",
         "text": "Explore other places in Atlascope"
