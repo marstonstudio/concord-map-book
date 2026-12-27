@@ -34,6 +34,7 @@ export function registerMap(instances) {
 
 export function unregisterMap() {
   registered = null;
+  pointsLayerId = null;
 }
 
 // Loads a parsed Allmaps annotation onto a slot ("base"/"overlay"). The modal
@@ -199,14 +200,20 @@ export function layerPointsConnector(layerIds) {
   };
 }
 
-// Shows the points of the current layers and clears those of a layer that is no
-// longer current. Data the user loaded is left alone.
+// Shows the points of a layer when it becomes current, in place of any other
+// data, and clears them when it no longer is. While the layer stays current,
+// data the user loads or clears is left alone.
+let pointsLayerId = null;
+
 export async function syncLayerPoints(layerIds) {
   const connector = layerPointsConnector(layerIds);
-  if (mapState.scratchLayerId && mapState.scratchLayerId !== connector?.layerId) {
+  const layerId = connector?.layerId ?? null;
+  if (layerId === pointsLayerId) return;
+  pointsLayerId = layerId;
+  if (mapState.scratchLayerId && mapState.scratchLayerId !== layerId) {
     clearScratchData();
   }
-  if (!connector || mapState.activeDataConnectorName) return;
+  if (!connector) return;
   try {
     await loadScratchData(connector, []);
   } catch (error) {
