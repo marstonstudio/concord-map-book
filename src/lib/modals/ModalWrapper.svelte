@@ -1,5 +1,5 @@
 <script>
-    import Splash from "./Splash.svelte";
+    import Splash from "./ConcordSplash.svelte";
     import SearchModalMaptiler from "./SearchModalMaptiler.svelte";
     import BibliographicInfoModal from "./BibliographicInfoModal.svelte";
     import AllmapsUrlModal from "./AllmapsUrlModal.svelte";
