@@ -57,7 +57,7 @@
     },
     "splashTheme": {
         "logo": "/logo.svg",
-        "heading": "Historical maps of Concord from 1794 to 1918, laid over the town of today",
+        "heading": "Historical maps of Concord from 1794 to 1987, laid over the town of today",
         "background": "rgba(251, 248, 240, 0.97)",
         "text": "#2b2118",
         "accent": "#3c2d1e",

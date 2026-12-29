@@ -19,6 +19,8 @@
     { layer: "concord-walker-1889", year: "1889", name: "Walker" },
     { layer: "concord-walker-1906", year: "1906", name: "Walker" },
     { layer: "concord-sanborn-1918", year: "1918", name: "Sanborn" },
+    { layer: "concord-usgs-1950", year: "1950", name: "USGS" },
+    { layer: "concord-usgs-1987", year: "1987", name: "USGS" },
   ];
 
   let plate = $state.raw(plates.find((p) => p.layer === START));
@@ -312,7 +314,7 @@
 
     .tabs button,
     .tabs button[aria-pressed="true"] {
-      flex: 1;
+      flex: 1 0 17%;
       max-width: 4.5rem;
       padding: 0.7rem 0;
       border-radius: 6px;

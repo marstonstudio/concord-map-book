@@ -70,7 +70,7 @@
   <div id="splash-inner">
     <img class="logo" src={theme.logo} alt={instanceVariables.appName} />
     <h1>
-      Historical maps of Concord from 1794 to 1918, laid over the town of today.
+      Historical maps of Concord from 1794 to 1987, laid over the town of today.
     </h1>
     <p class="question text-xl font-bold">How do you want to start exploring?</p>
     {#if !appState.layersLoaded}
