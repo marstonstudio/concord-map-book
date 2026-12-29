@@ -1,7 +1,7 @@
 <script>
     import Splash from "./ConcordSplash.svelte";
     import SearchModalMaptiler from "./SearchModalMaptiler.svelte";
-    import BibliographicInfoModal from "./BibliographicInfoModal.svelte";
+    import BibliographicInfoModal from "./ConcordBibliographicInfo.svelte";
     import AllmapsUrlModal from "./AllmapsUrlModal.svelte";
 
     import ModalCloserButton from "./ModalCloserButton.svelte";
