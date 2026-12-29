@@ -36,6 +36,9 @@ export const mapState = $state({
     annotationSave: false,
     annotationsListShowing: false,
     layerChangePopup: false,
+    // The layer the app last swapped into each slot by itself, as opposed to one
+    // the user picked. Such a change is not a step for the back button.
+    automaticLayers: { base: null, overlay: null },
     center: null,
     zoom: null,
     extent: null,
