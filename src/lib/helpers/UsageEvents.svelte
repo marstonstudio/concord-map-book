@@ -15,7 +15,9 @@
     allmaps: "allmaps_layer",
   };
 
-  const openedByLink = window.location.hash.includes("view:");
+  // After a reload the address is the visitor's own view, not a link
+  const openedByLink =
+    window.location.hash.includes("view:") && !window.history.state?.urlHistory;
   let anyMapOpened = false;
 
   function watchSlot(slot) {
