@@ -6,6 +6,7 @@
   import GeolocationModal from "./modals/GeolocationModal.svelte";
   import PointPhotos from "./map/PointPhotos.svelte";
   import DragHandle from "./map/DragHandle.svelte";
+  import OffMapPointers from "./map/OffMapPointers.svelte";
 
   import "ol/ol.css";
   import { Map, View } from "ol";
@@ -434,6 +435,10 @@
 
   {#if DataLayerBadge}
     <DataLayerBadge />
+  {/if}
+
+  {#if mapState.mounted && !appState.modals.splash && !appState.tour.active}
+    <OffMapPointers getMap={() => map} {dragXY} {dragAdjuster} />
   {/if}
 
   <DragHandle

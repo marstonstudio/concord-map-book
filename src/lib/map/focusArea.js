@@ -55,6 +55,17 @@ function fillSurround(event, fills) {
   ctx.restore();
 }
 
+// Fills the canvas behind a historic map on the base slot with the map's paper
+// color, so places it doesn't reach aren't left black.
+function fillPaper(event, color) {
+  const ctx = event.context;
+  ctx.save();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.fillStyle = color;
+  ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+  ctx.restore();
+}
+
 const showsModernMap = (slot) =>
   getLayerDataById(mapState.layers[slot].id)?.properties.globalExtent;
 
@@ -76,6 +87,9 @@ export function createSurroundHandlers(slot) {
   const opacity = settings?.surroundOpacity ?? 1;
   return {
     prerender: (event) => {
+      const paper = getLayerDataById(mapState.layers[slot].id)?.properties
+        .backgroundColor;
+      if (slot === "base" && paper) fillPaper(event, paper);
       if (focusArea && tint && slot === "base" && !showsModernMap(slot)) {
         fillSurround(event, [
           ["source-over", BLANK_MAP_COLOR, 1],
