@@ -11,9 +11,12 @@
     "dev:netlify": "netlify dev",
     "build": "vite build",
     "preview": "vite preview",
-    "check": "svelte-check"
+    "check": "svelte-check",
+    "test": "playwright test",
+    "test:live": "LIVE=1 playwright test --grep @live"
   },
   "devDependencies": {
+    "@playwright/test": "1.66.1",
     "@sveltejs/vite-plugin-svelte": "^7.1.2",
     "svelte": "^5.56.4",
     "svelte-check": "^4.7.1",
