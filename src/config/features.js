@@ -6,3 +6,4 @@ import instance from "./instance.json";
 export const annotationsEnabled = instance.features?.annotations ?? false;
 export const toursEnabled = instance.features?.tours ?? false;
 export const usageEventsEnabled = instance.features?.usageEvents ?? false;
+export const urlHistoryEnabled = instance.features?.urlHistory ?? false;

@@ -241,6 +241,7 @@
 
       const bestNewLayer = pickBestOverlayLayer(visibility);
       if (bestNewLayer) {
+        mapState.automaticLayers.overlay = bestNewLayer;
         changeLayer("overlay", bestNewLayer);
         mapState.layerChangePopup = true;
         setTimeout(() => {
@@ -257,6 +258,7 @@
 
     const baseVisible = allLayers.visibility[mapState.layers.base.id];
     if (!mapState.lockLayers && baseVisible < 0.4) {
+      mapState.automaticLayers.base = instanceVariables.map.fallbackBaseLayerId;
       changeLayer("base", instanceVariables.map.fallbackBaseLayerId)
     }
   }

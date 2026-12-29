@@ -22,6 +22,7 @@ Every instance-specific value lives here.
 | `features.annotations` | Enables the user-annotation feature (Supabase-backed). Absent = off. |
 | `features.tours` | Enables guided tours (Supabase-backed). Absent = off. |
 | `features.usageEvents` | Sends Google Analytics events for the maps opened and features used, and leaves the `#…` part out of the page address. Needs `gaMeasurementId`; register the event parameters as custom dimensions to report on them. Absent = off. |
+| `features.urlHistory` | Keeps the address bar at the current view, so that bookmarks, reload and the back button work. Absent = off. |
 | `contactEmail` | "Get in touch" mailto in the tour list; block hidden when unset |
 | `map.minZoom` | Minimum map zoom |
 | `map.minLayerCoverageToList` | Fraction of the view a layer must cover to be listed in the atlas menus. Absent = `0.2`; `0` lists every layer |

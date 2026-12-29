@@ -24,7 +24,8 @@
     "features": {
         "annotations": false,
         "tours": false,
-        "usageEvents": true
+        "usageEvents": true,
+        "urlHistory": true
     },
     "contactEmail": "",
     "map": {

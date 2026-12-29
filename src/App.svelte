@@ -7,7 +7,8 @@
   import "./style/global.css";
 
   import {
-    parseUrlParams,
+    readUrlParams,
+    validView,
     fetchLayerData,
   } from "./lib/helpers/initializingFunctions.js";
 
@@ -15,9 +16,14 @@
   import ModalWrapper from "./lib/modals/ModalWrapper.svelte";
 
   import GoogleAnalytics from "./lib/helpers/GoogleAnalytics.svelte";
+  import UrlHistory from "./lib/helpers/UrlHistory.svelte";
   import UsageEvents from "./lib/helpers/UsageEvents.svelte";
 
-  import { toursEnabled, usageEventsEnabled } from "./config/features.js";
+  import {
+    toursEnabled,
+    usageEventsEnabled,
+    urlHistoryEnabled,
+  } from "./config/features.js";
   import { mapState, appState, allLayers } from "./lib/state.svelte.js";
 
   // The tour player is optional per instance and only needed once a tour
@@ -33,9 +39,7 @@
 
   // Initialization functions; parse out the initial url params and fetch the layer data
   onMount(() => {
-    const urlParams = parseUrlParams(
-      window.location.hash.substring(2).split("?")[0],
-    );
+    const urlParams = readUrlParams();
     mapState.viewMode = urlParams.mode ? urlParams.mode : "glass";
     mapState.center = urlParams.center
       ? urlParams.center.split(",").map(Number)
@@ -52,6 +56,14 @@
 
     fetchLayerData().then((d) => {
       allLayers.layers = d;
+      if (urlHistoryEnabled) {
+        const view = validView(urlParams);
+        mapState.viewMode = view.viewMode;
+        mapState.center = view.center;
+        mapState.zoom = view.zoom;
+        mapState.layers.base.id = view.base;
+        mapState.layers.overlay.id = view.overlay;
+      }
       appState.layersLoaded = true;
       // If the url params are set to a share link or tour, close all modals and start a tour
       if (urlParams.view && urlParams.view === "share") {
@@ -76,6 +88,10 @@
 <GoogleAnalytics gaPropertyId={instanceVariables.gaMeasurementId} />
 {#if usageEventsEnabled && appState.layersLoaded}
   <UsageEvents />
+{/if}
+
+{#if urlHistoryEnabled && appState.layersLoaded}
+  <UrlHistory />
 {/if}
 
 <div id="wraps-all">
