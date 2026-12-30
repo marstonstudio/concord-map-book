@@ -4,8 +4,9 @@
   import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
 
   import { mapState, allLayers } from "../state.svelte.js";
+  import { layerLabel } from "../helpers/layerLabel.js";
   import { trackEvent } from "../helpers/trackEvent.js";
-  import { getLayerDataById } from "./layerSwitching.js";
+  import { getLayerDataById, isLayerListed } from "./layerSwitching.js";
   import { applyMapState } from "./mapActions.js";
   import { edgePosition, findOffMap, slotArea } from "./offMap.js";
 
@@ -81,7 +82,9 @@
       }
       found.push({
         id,
-        title: layer.properties.fallbackTitle ?? layer.properties.year,
+        title:
+          layer.properties.fallbackTitle ??
+          layerLabel(layer.properties, allLayers.layers.filter(isLayerListed)),
         position,
         labelSize,
         ...offMap,

@@ -7,7 +7,7 @@ import instance from "../src/config/instance.json" with { type: "json" };
 // The published map list, or a local one that isn't published yet:
 // MAP_LIST=path/to/volume-extents.topojson npm test
 const localList = process.env.LIVE ? null : process.env.MAP_LIST;
-const topology = JSON.parse(
+export const topology = JSON.parse(
   localList
     ? await readFile(localList, "utf8")
     : await fetch(instance.volumeExtentsFile).then((r) => r.text()),
@@ -80,13 +80,14 @@ export async function open(page, options) {
 export const menuButton = (page, slot) =>
   page.getByRole("button", { name: new RegExp(`^${slot} `) });
 
-export async function pick(page, slot, year) {
+// Name a map by its year, or by the start of its row when two maps share a year
+export async function pick(page, slot, name) {
   await menuButton(page, slot).click();
   const menu = page.locator(".layer-menu");
   const back = menu.getByRole("button", { name: /All categories/ });
   if (await back.isVisible()) await back.click();
   await menu.getByRole("button", { name: /^Timeline/ }).click();
-  await menu.getByRole("button", { name: new RegExp(`^${year} `) }).click();
+  await menu.getByRole("button", { name: new RegExp(`^${name} `) }).click();
 }
 
 export const tilesLoaded = (page, id) => {

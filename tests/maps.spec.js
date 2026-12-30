@@ -1,13 +1,14 @@
 import { test, expect, open, maps, infoButton, infoPage, tilesLoaded, link } from "./site.js";
 
-test("the list holds the 15 historic maps", () => {
+test("the list holds the 16 historic maps", () => {
+  expect(new Set(maps.map((m) => m.id)).size).toBe(maps.length);
   expect(maps.map((m) => Number(m.year))).toEqual([
-    1794, 1830, 1852, 1859, 1875, 1887, 1889, 1892, 1897, 1903, 1906, 1909, 1918, 1950, 1987,
+    1794, 1830, 1852, 1859, 1875, 1887, 1889, 1892, 1897, 1903, 1906, 1909, 1918, 1918, 1950, 1987,
   ]);
 });
 
 for (const map of maps) {
-  test(`${map.year} loads as overlay and as base @live`, async ({ page }) => {
+  test(`${map.year} ${map.publisherShort} loads as overlay and as base @live`, async ({ page }) => {
     const loaded = tilesLoaded(page, map.id);
     await open(page, { overlay: map.id, center: map.center });
     await expect(page.getByRole("button", { name: new RegExp(`Overlay ${map.year}`) })).toBeVisible();
@@ -21,7 +22,7 @@ for (const map of maps) {
     await expect.poll(asBase).toBeGreaterThan(2);
   });
 
-  test(`${map.year} has a complete info page`, async ({ page }) => {
+  test(`${map.year} ${map.publisherShort} has a complete info page`, async ({ page }) => {
     await open(page, { overlay: map.id, center: map.center });
     await infoButton(page).click();
     const info = infoPage(page);

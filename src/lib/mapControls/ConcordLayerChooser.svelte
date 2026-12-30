@@ -9,6 +9,7 @@
   import { mapState, allLayers, appState } from "../state.svelte.js";
   import { applyMapState } from "../map/mapActions.js";
   import { isCustomLayer, isLayerListed } from "../map/layerSwitching.js";
+  import { layerLabel } from "../helpers/layerLabel.js";
   import { trackEvent } from "../helpers/trackEvent.js";
 
   const { layerName } = $props();
@@ -37,18 +38,19 @@
   let list = $state();
   let place = $state("");
 
+  const listed = $derived(allLayers.layers.filter(isLayerListed));
   const maps = $derived(
-    allLayers.layers
-      .filter(isLayerListed)
+    listed
       .map(({ properties: p }) => ({
         id: p.identifier,
         year: p.year,
+        label: layerLabel(p, listed),
         title: p.fallbackSubtitle ?? p.publisherShort,
         description: p.description,
         category: p.category,
         pct: allLayers.visibility[p.identifier],
       }))
-      .toSorted((a, b) => a.year - b.year),
+      .toSorted((a, b) => a.year - b.year || a.title.localeCompare(b.title)),
   );
 
   const group = (name, description, members) => ({ name, description, maps: members });
@@ -144,7 +146,7 @@
       {#if showingCustom}
         <span class="ml-1 block truncate text-gray-900 text-lg">Allmaps</span>
       {:else if current}
-        <span class="ml-1 block truncate text-gray-900 text-lg">{current.year}</span>
+        <span class="ml-1 block truncate text-gray-900 text-lg">{current.label}</span>
         <span
           class="ml-2 text-xs bg-slate-300 text-white rounded font-semibold py-1 px-1 flex items-center"
           >{percent(current)}% <span class="hidden md:block ml-1">coverage</span></span

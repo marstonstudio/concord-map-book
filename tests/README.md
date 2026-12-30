@@ -15,4 +15,6 @@ MAP_LIST=path/to/volume-extents.topojson npm test
 
 Tiles, photographs and points come from the live data server. The place search is answered by the test itself, so it uses no geocoding requests.
 
+Two maps can share a year, so a test names a map by its identifier, or by its year and name.
+
 When a map is added, update the list of years in `maps.spec.js` and, if it is on the landing page, in `features.spec.js`.

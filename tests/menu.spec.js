@@ -1,4 +1,15 @@
-import { expect, infoButton, maps, menuButton, open, pick, test } from "./site.js";
+import instance from "../src/config/instance.json" with { type: "json" };
+import {
+  expect,
+  infoButton,
+  infoPage,
+  maps,
+  menuButton,
+  open,
+  pick,
+  test,
+  topology,
+} from "./site.js";
 
 const menu = (page) => page.locator(".layer-menu");
 const row = (page, name) => menu(page).getByRole("button", { name });
@@ -80,4 +91,27 @@ test("the menu stays inside windows of any width", async ({ page }) => {
       await page.keyboard.press("Escape");
     }
   }
+});
+
+test("two maps of the same year are told apart", async ({ page }) => {
+  const list = structuredClone(topology);
+  const [{ geometries }] = Object.values(list.objects);
+  const twin = structuredClone(geometries.find((g) => g.properties.identifier === "concord-usgs-1950"));
+  Object.assign(twin.properties, { identifier: "test-usgs-1918", year: "1918" });
+  geometries.push(twin);
+  await page.route(instance.volumeExtentsFile, (route) =>
+    route.fulfill({ json: list, headers: { "access-control-allow-origin": "*" } }),
+  );
+
+  await open(page, { base: "concord-usgs-1950" });
+  await pick(page, "Overlay", "1918 USGS");
+  await expect(menuButton(page, "Overlay")).toContainText("1918 USGS");
+  await expect(menuButton(page, "Base")).not.toContainText("USGS");
+  await pick(page, "Base", "1918 Sanborn");
+  await expect(menuButton(page, "Base")).toContainText("1918 Sanborn");
+  await expect(page).toHaveURL(/base:concord-sanborn-1918\$overlay:test-usgs-1918/);
+
+  await infoButton(page).click();
+  await expect(infoPage(page).getByRole("tab", { name: /Overlay layer/ })).toContainText("1918 · USGS");
+  await expect(infoPage(page).getByRole("tab", { name: /Base layer/ })).toContainText("1918 · Sanborn");
 });
