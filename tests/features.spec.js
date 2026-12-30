@@ -39,6 +39,35 @@ test("the 1859 map brings its own points", async ({ page }) => {
   await expect(page.locator("#data-layer-badge")).toContainText(/[1-9]\d* points displayed/);
 });
 
+test("a point shows its title and description, with a link in the text", async ({ page }) => {
+  const center = [-71.3959, 42.462];
+  await page.route("**/points/concord-encampment-1859.geojson", (route) =>
+    route.fulfill({
+      headers: { "access-control-allow-origin": "*" },
+      json: {
+        type: "FeatureCollection",
+        features: [
+          {
+            type: "Feature",
+            geometry: { type: "Point", coordinates: center },
+            properties: { title: "Test title", description: "Test [source](https://example.org/#part)." },
+          },
+        ],
+      },
+    }),
+  );
+  await open(page, { overlay: "concord-encampment-1859", center });
+  await expect(page.locator("#data-layer-badge")).toContainText("1 point displayed");
+  const popup = page.locator(".scratch-popup");
+  await expect(async () => {
+    await page.locator("#map-div").click();
+    await expect(popup).toContainText("Test title", { timeout: 500 });
+  }).toPass();
+  await expect(popup).toContainText("Test source.");
+  await expect(popup.locator("a")).toHaveAttribute("href", "https://example.org/#part");
+  await expect(popup.locator("a")).toHaveAttribute("target", "_blank");
+});
+
 test("the landing page shows each year", async ({ page }) => {
   await page.goto("/");
   for (const year of [1794, 1830, 1852, 1875, 1889, 1906, 1918, 1950, 1987]) {

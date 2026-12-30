@@ -26,6 +26,8 @@
   import { annotationsEnabled } from "../config/features.js";
   import { mapState, appState, allLayers } from "./state.svelte.js";
   import { registerMap, syncLayerPoints, unregisterMap } from "./map/mapActions.js";
+  import SvelteMarkdown from "@humanspeak/svelte-markdown";
+  import ExternalLinkRenderer from "./helpers/ExternalLinkRenderer.svelte";
   import { createLayerSwitcher, pickBestOverlayLayer } from "./map/layerSwitching.js";
   import { createViewModeHandlers } from "./map/viewModeRendering.js";
   import {
@@ -125,7 +127,14 @@
   // an ol/Overlay; `scratchPopup` drives its reactive content.
   let popupEl;
   let popupOverlay;
-  const noPopup = { visible: false, label: "", url: "", links: [], photos: [] };
+  const noPopup = {
+    visible: false,
+    label: "",
+    url: "",
+    description: "",
+    links: [],
+    photos: [],
+  };
   let scratchPopup = $state(noPopup);
 
   function closePopup() {
@@ -299,6 +308,7 @@
           visible: true,
           label: feature.get("_label") || "",
           url: feature.get("_targetUrl") || "",
+          description: feature.get("_description") || "",
           links: feature.get("_links") || [],
           photos: photos.filter((p) => !p.mayBeMissing),
         };
@@ -419,6 +429,14 @@
       {:else}
         <span class="font-semibold text-gray-900">{scratchPopup.label}</span>
       {/if}
+      {#if scratchPopup.description}
+        <div class="scratch-popup-description">
+          <SvelteMarkdown
+            source={scratchPopup.description}
+            renderers={{ link: ExternalLinkRenderer }}
+          />
+        </div>
+      {/if}
       {#each scratchPopup.links as link}
         <a
           href={link.url}
@@ -525,6 +543,24 @@
     border-left: 7px solid transparent;
     border-right: 7px solid transparent;
     border-top: 7px solid white;
+  }
+
+  .scratch-popup-description {
+    margin-top: 6px;
+    line-height: 1.375;
+    color: #374151;
+  }
+
+  .scratch-popup-description :global(p + p) {
+    margin-top: 6px;
+  }
+
+  .scratch-popup-description :global(a) {
+    color: #1d4ed8;
+  }
+
+  .scratch-popup-description :global(a:hover) {
+    text-decoration: underline;
   }
 
   .scratch-popup-close {
