@@ -7,6 +7,7 @@
   import PointPhotos from "./map/PointPhotos.svelte";
   import DragHandle from "./map/DragHandle.svelte";
   import OffMapPointers from "./map/OffMapPointers.svelte";
+  import TurnToView from "./map/TurnToView.svelte";
 
   import "ol/ol.css";
   import { Map, View } from "ol";
@@ -463,6 +464,7 @@
 
   {#if mapState.mounted && !appState.modals.splash && !appState.tour.active}
     <OffMapPointers getMap={() => map} {dragXY} {dragAdjuster} />
+    <TurnToView getMap={() => map} />
   {/if}
 
   <DragHandle
