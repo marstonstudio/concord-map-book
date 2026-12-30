@@ -5,6 +5,7 @@
   import MapControls from "./mapControls/ControlPanel.svelte";
   import GeolocationModal from "./modals/GeolocationModal.svelte";
   import DragHandle from "./map/DragHandle.svelte";
+  import TurnToView from "./map/TurnToView.svelte";
 
   import "ol/ol.css";
   import { Map, View } from "ol";
@@ -348,6 +349,10 @@
 
   {#if DataLayerBadge}
     <DataLayerBadge />
+  {/if}
+
+  {#if mapState.mounted && !appState.modals.splash && !appState.tour.active}
+    <TurnToView getMap={() => map} />
   {/if}
 
   <DragHandle
