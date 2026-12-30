@@ -296,6 +296,10 @@
       stopEvent: true,
     });
     map.addOverlay(popupOverlay);
+    // Under the popup, so the handle never covers its text
+    map
+      .getOverlayContainerStopEvent()
+      .prepend(document.getElementById("drag-handle"));
 
     map.on("singleclick", (evt) => {
       const feature = map.forEachFeatureAtPixel(evt.pixel, (f) => f, {
