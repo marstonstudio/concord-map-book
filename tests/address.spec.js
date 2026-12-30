@@ -2,11 +2,16 @@ import { test, expect, open, pick, link, infoButton, infoPage, landing } from ".
 
 const has = (text) => new RegExp(text.replaceAll("$", "\\$"));
 
+const longitude = (page) => Number(page.url().match(/center:([-\d.]+)/)[1]);
+
 async function drag(page, x) {
+  const before = longitude(page);
   await page.mouse.move(300, 200);
   await page.mouse.down();
   await page.mouse.move(300 + x, 200, { steps: 8 });
   await page.mouse.up();
+  // The address must follow
+  await expect.poll(() => Math.abs(longitude(page) - before)).toBeGreaterThan(0.0003);
 }
 
 test("the plain address opens the landing page @live", async ({ page }) => {
@@ -18,7 +23,6 @@ test("the plain address opens the landing page @live", async ({ page }) => {
 test("the address follows the map, and a reload keeps the view @live", async ({ page }) => {
   await open(page, { overlay: "concord-walling-1852" });
   await drag(page, 150);
-  await expect(page).not.toHaveURL(has("center:-71.349300"));
   const address = page.url();
   await page.reload();
   await expect(infoButton(page)).toBeVisible();
@@ -45,7 +49,6 @@ test("Back and Forward step through map changes and keep the place @live", async
   await pick(page, "Base", 2021);
   await expect(page).toHaveURL(has("base:massgis-orthos-2021"));
   await drag(page, 150);
-  await expect(page).not.toHaveURL(has("center:-71.349300"));
   const place = page.url().match(/center:[^$]+/)[0];
 
   await page.goBack();
@@ -61,7 +64,6 @@ test("moving the map adds no Back steps", async ({ page }) => {
   await open(page);
   const steps = await page.evaluate(() => history.length);
   await drag(page, 120);
-  await expect(page).not.toHaveURL(has("center:-71.349300"));
   await drag(page, -60);
   await page.waitForTimeout(1000);
   expect(await page.evaluate(() => history.length)).toBe(steps);
