@@ -1,7 +1,7 @@
 <script>
   import { mapState, allLayers, appState } from "../state.svelte.js";
   import { applyMapState } from "../map/mapActions.js";
-  import { isCustomLayer, isLayerListed } from "../map/layerSwitching.js";
+  import { isCustomLayer } from "../map/layerSwitching.js";
 
   const { layerName } = $props();
 
@@ -30,15 +30,14 @@
   let choices = $derived.by(() => {
     let c = [];
     
-    // push the layers listed for this view (see isLayerListed) to the layerChoices array,
+    // push the layers which are more than 20% visible to the layerChoices array,
     // mapping the appropriate variables for menu generation
 
     allLayers.layers
       .toSorted((a, b) => a.properties.year - b.properties.year)
       .forEach((d) => {
-        // null when coverage can't be measured in this view
         const pct = allLayers.visibility[d.properties.identifier];
-        if (isLayerListed(d)) {
+        if (pct > 0.2) {
           c.push({
             id: d.properties.identifier,
             title: d.properties.fallbackTitle
@@ -59,7 +58,6 @@
         title: "Allmaps",
         subtitle: "Load annotation ...",
         custom: true,
-        pct: null,
       });
     }
 
@@ -109,12 +107,10 @@
           <div class="ml-1 block truncate text-gray-900 text-lg"
             >{currentLayer.title}</div
           >
-          {#if currentLayer.pct !== null}
-            <div
-              class="ml-2 text-xs bg-slate-300 text-white rounded font-semibold py-1 px-1 flex items-center"
-              >{Math.round((currentLayer.pct ?? 0) * 100)}% <span class="hidden md:block ml-1">coverage</span></div
-            >
-          {/if}
+          <div
+            class="ml-2 text-xs bg-slate-300 text-white rounded font-semibold py-1 px-1 flex items-center"
+            >{Math.round(currentLayer.pct * 100)}% <span class="hidden md:block ml-1">coverage</span></div
+          >
           {:else}
           <div class="font-bold text-amber-600 text-lg ml-1 mr-2 block"
             >No layer</div
@@ -161,10 +157,10 @@
               <span class="font-bold text-lg ml-1 mr-2 block"
                 >{choice.title}</span
               ><span class="text-sm">{choice.subtitle}</span>
-              {#if choice.pct !== null}
+              {#if !choice.custom}
                 <span
                   class="ml-2 text-xs bg-slate-300 text-white rounded font-semibold py-1 px-1"
-                  >{Math.round((choice.pct ?? 0) * 100)}%</span
+                  >{Math.round(choice.pct * 100)}%</span
                 >
               {/if}
             {/if}

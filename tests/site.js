@@ -77,14 +77,16 @@ export async function open(page, options) {
 }
 
 // The menus are named Overlay and Base in the glass view
+export const menuButton = (page, slot) =>
+  page.getByRole("button", { name: new RegExp(`^${slot} `) });
+
 export async function pick(page, slot, year) {
-  const menu = page
-    .locator("div.relative")
-    .filter({ has: page.locator("button", { hasText: slot }) })
-    .filter({ has: page.locator("ul") })
-    .last();
-  await menu.locator("button").click();
-  await menu.locator("li", { hasText: String(year) }).first().click();
+  await menuButton(page, slot).click();
+  const menu = page.locator(".layer-menu");
+  const back = menu.getByRole("button", { name: /All categories/ });
+  if (await back.isVisible()) await back.click();
+  await menu.getByRole("button", { name: /^Timeline/ }).click();
+  await menu.getByRole("button", { name: new RegExp(`^${year} `) }).click();
 }
 
 export const tilesLoaded = (page, id) => {

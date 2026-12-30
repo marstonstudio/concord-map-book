@@ -1,7 +1,7 @@
 <script>
   import { mapState, appState } from "../state.svelte.js";
 
-  import LayerChooserDropupMenu from "./LayerChooserDropupMenu.svelte";
+  import LayerChooserDropupMenu from "./ConcordLayerChooser.svelte";
   import LightIconButton from "../ui/LightIconButton.svelte";
   import Fa from "svelte-fa";
   import { faBookBookmark, faLock, faLockOpen } from "@fortawesome/free-solid-svg-icons";
