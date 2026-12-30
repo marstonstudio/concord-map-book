@@ -168,6 +168,7 @@ export async function loadScratchData(connector, bbox) {
       const label = (typeof rawLabel === "string" ? rawLabel : "").trim();
       f.set("_label", label || "Unnamed resource");
       f.set("_targetUrl", connector.targetUrl(props));
+      f.set("_description", connector.description?.(props));
       f.set("_links", connector.links?.(props));
       f.set("_photos", connector.photos?.(props));
     });
@@ -195,6 +196,7 @@ export function layerPointsConnector(layerIds) {
     queryUrl: () => url,
     label: (props) => props.title,
     targetUrl: (props) => props.url,
+    description: (props) => props.description,
     links: (props) => props.links,
     photos: (props) => props.photos,
   };
