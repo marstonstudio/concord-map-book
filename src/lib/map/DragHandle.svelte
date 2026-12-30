@@ -137,5 +137,6 @@
 <style>
   #drag-handle {
     position: absolute;
+    pointer-events: auto;
   }
 </style>
