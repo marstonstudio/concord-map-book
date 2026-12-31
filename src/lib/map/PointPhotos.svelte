@@ -52,7 +52,16 @@
     </p>
   {/if}
   <p class="mt-1 text-xs text-gray-600">
-    {[photo.holder, photo.source].filter(Boolean).join(", via ")}
+    {#if photo.holder && photo.holderUrl}
+      <a
+        href={photo.holderUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="underline">{photo.holder}</a
+      >{photo.source ? `, via ${photo.source}` : ""}
+    {:else}
+      {[photo.holder, photo.source].filter(Boolean).join(", via ")}
+    {/if}
     {#if photo.license}
       · <a
         href={photo.licenseUrl}
