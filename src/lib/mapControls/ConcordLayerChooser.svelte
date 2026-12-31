@@ -21,6 +21,7 @@
     "Historic Events": "A battle and a militia camp",
     "Fire Insurance Maps": "Every building and its use",
     "Topographic Maps": "Hills, woods, water and roads",
+    "Pictorial Maps": "Landmarks and stories in pictures",
     "Concord Today": "Street map and aerial photos",
   };
   const SLOT_NAMES = {

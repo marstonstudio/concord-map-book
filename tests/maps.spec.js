@@ -1,9 +1,9 @@
 import { test, expect, open, maps, infoButton, infoPage, tilesLoaded, link } from "./site.js";
 
-test("the list holds the 19 historic maps", () => {
+test("the list holds the 20 historic maps", () => {
   expect(new Set(maps.map((m) => m.id)).size).toBe(maps.length);
   expect(maps.map((m) => Number(m.year))).toEqual([
-    1794, 1830, 1852, 1859, 1875, 1887, 1889, 1889, 1892, 1897, 1903, 1906, 1909, 1918, 1918, 1928, 1950, 1970, 1987,
+    1794, 1830, 1852, 1859, 1875, 1887, 1889, 1889, 1892, 1897, 1903, 1906, 1909, 1918, 1918, 1928, 1950, 1950, 1970, 1987,
   ]);
 });
 
@@ -30,7 +30,7 @@ for (const map of maps) {
     for (const heading of ["The story of this map", "Sources", "Copyright"]) {
       await expect(info.getByRole("heading", { name: heading })).toBeVisible();
     }
-    await expect(info).toContainText(/(is|are) in the public domain\./);
+    await expect(info).toContainText(/(is|are) (very likely )?in the public domain\./);
     await expect(info).toContainText("CC0");
     await expect(info).toContainText(`https://data.concordmapbook.org/tiles/${map.id}`);
     for (const word of ["Please credit", "Discover Concord", "householders", "undefined"]) {

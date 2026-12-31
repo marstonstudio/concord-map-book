@@ -103,7 +103,7 @@ test("two maps of the same year are told apart", async ({ page }) => {
     route.fulfill({ json: list, headers: { "access-control-allow-origin": "*" } }),
   );
 
-  await open(page, { base: "concord-usgs-1950" });
+  await open(page, { base: "concord-usgs-1970" });
   await pick(page, "Overlay", "1918 USGS");
   await expect(menuButton(page, "Overlay")).toContainText("1918 USGS");
   await expect(menuButton(page, "Base")).not.toContainText("USGS");
