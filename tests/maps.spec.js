@@ -1,9 +1,9 @@
 import { test, expect, open, maps, infoButton, infoPage, tilesLoaded, link } from "./site.js";
 
-test("the list holds the 17 historic maps", () => {
+test("the list holds the 18 historic maps", () => {
   expect(new Set(maps.map((m) => m.id)).size).toBe(maps.length);
   expect(maps.map((m) => Number(m.year))).toEqual([
-    1794, 1830, 1852, 1859, 1875, 1887, 1889, 1892, 1897, 1903, 1906, 1909, 1918, 1918, 1950, 1970, 1987,
+    1794, 1830, 1852, 1859, 1875, 1887, 1889, 1889, 1892, 1897, 1903, 1906, 1909, 1918, 1918, 1950, 1970, 1987,
   ]);
 });
 
