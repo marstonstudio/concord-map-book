@@ -6,6 +6,8 @@ const local = "http://localhost:4173";
 
 export default defineConfig({
   testDir: "tests",
+  // Each run empties its own folder, so a live run and a local one can go side by side
+  outputDir: live ? "test-results/live" : "test-results/local",
   timeout: 45_000,
   expect: { timeout: 10_000 },
   fullyParallel: true,
@@ -29,7 +31,9 @@ export default defineConfig({
   webServer: live
     ? undefined
     : {
-        command: "npm run build && npm run preview -- --port 4173 --strictPort",
+        // Its own folder: dist stays the build that was published
+        command:
+          "npx vite build --outDir test-results/site && npx vite preview --outDir test-results/site --port 4173 --strictPort",
         url: local,
         reuseExistingServer: false,
         timeout: 60_000,
