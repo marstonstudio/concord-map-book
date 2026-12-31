@@ -174,4 +174,8 @@
     margin-top: 0.5rem;
   }
 
+  .bibliographic-entry :global(img) {
+    max-height: 80vh;
+  }
+
 </style>
