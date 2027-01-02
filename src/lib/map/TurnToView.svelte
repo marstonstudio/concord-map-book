@@ -6,7 +6,6 @@
   import { faArrowUp } from "@fortawesome/free-solid-svg-icons";
 
   import { mapState, allLayers } from "../state.svelte.js";
-  import { trackEvent } from "../helpers/trackEvent.js";
   import { getLayerDataById } from "./layerSwitching.js";
 
   let { getMap } = $props();
@@ -49,7 +48,6 @@
   }
 
   function turnToView() {
-    trackEvent("feature_used", { feature_name: "turn_to_view" });
     turnedHere = true;
     turnTo(view.viewBearing);
   }
